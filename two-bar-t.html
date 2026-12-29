@@ -193,7 +193,10 @@
     gap: clamp(12px, 3vw, 22px);
     width: min(100% - 32px, 760px);
     margin: 0 auto;
-    padding: clamp(22px, 4vw, 36px) 0 0;
+    padding: clamp(22px, 3.5vw, 32px) 0;
+  }
+  main + .ranch-divider {
+    padding: clamp(24px, 4vw, 36px) 0 clamp(30px, 5vw, 44px);
   }
   .ranch-divider .wire { flex: 1 1 0; min-width: 0; height: 44px; display: block; }
   .ranch-divider .flip { flex: 1 1 0; min-width: 0; display: flex; transform: scaleX(-1); }
@@ -206,10 +209,10 @@
     position: sticky;
     top: 0;
     z-index: 1100;
-    background: rgba(247, 243, 236, 0.94);
+    background: rgba(28, 27, 25, 0.96);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--rule);
+    border-bottom: 1px solid rgba(251, 248, 243, 0.14);
   }
   .sticky-nav-inner {
     max-width: 1120px;
@@ -225,18 +228,20 @@
   .sticky-brand {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    flex: 0 0 auto;
+    flex-shrink: 0;
     text-decoration: none;
     color: var(--ink);
-    font-family: 'Cinzel', 'Times New Roman', serif;
-    font-weight: 600;
-    font-size: 17px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    white-space: nowrap;
-    margin-right: 6px;
+    margin-right: 4px;
   }
-  .sticky-brand img { width: 22px; height: auto; }
+  .sticky-brand img {
+    display: block;
+    width: 24px;
+    min-width: 24px;
+    height: 26px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
   .sticky-links {
     display: flex;
     gap: 6px;
@@ -247,10 +252,10 @@
     border-radius: 999px;
     font-size: 13px;
     font-weight: 600;
-    color: var(--ink-soft);
+    color: #FBF8F3;
     text-decoration: none;
   }
-  .sticky-links a:hover { background: var(--sand); color: var(--ink); }
+  .sticky-links a:hover { background: rgba(251, 248, 243, 0.14); color: #FFFFFF; }
 
   /* LAYOUT */
   .wrap {
@@ -259,8 +264,8 @@
     padding: 0 clamp(16px, 4vw, 32px);
   }
   section {
-    padding: clamp(52px, 7vw, 88px) 0;
-    border-bottom: 1px solid var(--rule);
+    padding: clamp(40px, 5.5vw, 68px) 0;
+    border-bottom: none;
   }
   section.band-sand { background: var(--sand); }
   section.band-dark {
@@ -1327,13 +1332,12 @@
     <p class="hero-sub">The Templeton Farm House</p>
   </div>
   <div class="hero-view" aria-hidden="true"></div>
-  <div class="hero-strip" aria-hidden="true"><i style="background:#8A5636"></i><i style="background:#D4BEA0"></i><i style="background:#334739"></i><i style="background:#1C1B19"></i></div>
 </header>
 
 <nav class="sticky-nav" aria-label="Primary navigation">
   <div class="sticky-nav-inner">
     <a href="#top" class="sticky-brand" aria-label="Two Bar T home">
-      <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/68ff6c4aa689d70fc0158c78a8fbf45ec18df2a5/logo-dark.png" alt="Two Bar T">
+      <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/68ff6c4aa689d70fc0158c78a8fbf45ec18df2a5/logo-cream.png" alt="Two Bar T">
     </a>
     <div class="sticky-links">
       <a href="#story">Story</a>
@@ -3075,12 +3079,10 @@
 
       <div class="checkout-box guest-note-box" id="guest-note">
         <h3>Send a Note or Photo</h3>
-        <p>Notice something broken, supplies running low, or want to share feedback from your stay? Tap below to open an email to Matt and Chelsea and attach any photos right from your phone.</p>
+        <p>Notice something broken, supplies running low, or want to share feedback from your stay?</p>
         <div class="btn-row">
           <a class="btn btn-primary" href="mailto:templetonkw@gmail.com?cc=catempleton@kw.com&amp;subject=Two%20Bar%20T%20Guest%20Note">Email Matt &amp; Chelsea</a>
-          <button type="button" class="btn btn-outline-dark" id="copy-host-emails">Copy email addresses</button>
         </div>
-        <div class="guest-note-status" id="copy-host-emails-status" aria-live="polite"></div>
       </div>
     </div>
   </section>
@@ -3298,49 +3300,6 @@
     }
     timer = setTimeout(function() {
       button.textContent = 'Copy password';
-      status.textContent = '';
-    }, 3000);
-  });
-})();
-</script>
-<script>
-(function() {
-  var btn = document.getElementById('copy-host-emails');
-  var status = document.getElementById('copy-host-emails-status');
-  var timer;
-  if (!btn || !status) return;
-  var emails = 'templetonkw@gmail.com, catempleton@kw.com';
-
-  function fallbackCopy(text) {
-    var area = document.createElement('textarea');
-    area.value = text;
-    area.setAttribute('readonly', '');
-    area.style.position = 'fixed';
-    area.style.opacity = '0';
-    area.style.fontSize = '16px';
-    document.body.appendChild(area);
-    area.select();
-    area.setSelectionRange(0, text.length);
-    var ok = false;
-    try { ok = document.execCommand('copy'); } catch (e) {}
-    document.body.removeChild(area);
-    return ok;
-  }
-
-  btn.addEventListener('click', async function() {
-    var ok = false;
-    try {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(emails);
-        ok = true;
-      }
-    } catch (e) {}
-    if (!ok) ok = fallbackCopy(emails);
-    clearTimeout(timer);
-    btn.textContent = ok ? 'Copied!' : 'Copy email addresses';
-    status.textContent = ok ? 'Copied templetonkw@gmail.com and catempleton@kw.com.' : 'Emails: ' + emails;
-    timer = setTimeout(function() {
-      btn.textContent = 'Copy email addresses';
       status.textContent = '';
     }, 3000);
   });
