@@ -1024,6 +1024,164 @@
     .fact-photo .photo-frame { aspect-ratio: 4 / 3; }
   }
 
+
+  /* HERO FRAMING: branding above the unobstructed farmhouse */
+  .hero {
+    --pw: 100vw;
+    --pw: 100cqw;
+    min-height: 0;
+    padding: calc(env(safe-area-inset-top, 0px) + 64px) 0 0;
+    container-type: inline-size;
+    background: #1C1B19;
+    isolation: isolate;
+  }
+  .hero-bg {
+    inset: auto;
+    left: 50%;
+    bottom: calc(var(--pw) * -0.3067);
+    width: var(--pw);
+    max-width: none;
+    height: auto;
+    transform: translateX(-50%);
+    filter: sepia(0.16) saturate(0.96) brightness(1);
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 22%);
+  }
+  .hero-view {
+    width: 100%;
+    flex: none;
+    height: calc(var(--pw) * 0.4867 + 26px);
+    pointer-events: none;
+  }
+  .hero-scrim {
+    z-index: 1;
+    background: linear-gradient(180deg,
+      rgba(28, 27, 25, 0.97) 0%,
+      rgba(28, 27, 25, 0.88) 22%,
+      rgba(28, 27, 25, 0.76) 36%,
+      rgba(28, 27, 25, 0.30) 51%,
+      rgba(42, 30, 23, 0.02) 65%,
+      rgba(42, 30, 23, 0.02) 91%,
+      rgba(28, 27, 25, 0.30) 100%);
+  }
+  .hero-mark { height: 112px; margin: 0 0 16px; }
+  .hero h1 { font-size: clamp(40px, 5.8vw, 76px); }
+  .hero-sub { margin-top: 15px; font-size: clamp(15px, 1.7vw, 21px); }
+  .hero-inner { z-index: 2; padding-left: clamp(16px, 5vw, 48px); padding-right: clamp(16px, 5vw, 48px); max-width: 860px; }
+
+  @media (max-width: 820px) {
+    .hero {
+      --pw: 100vw;
+    --pw: 100cqw;
+      padding-top: calc(env(safe-area-inset-top, 0px) + 72px);
+    }
+    .hero-bg {
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%);
+      mask-image: linear-gradient(180deg, transparent 0%, #000 22%);
+    }
+  }
+  @media (max-width: 460px) {
+    .hero h1 { font-size: clamp(34px, 11vw, 50px); }
+    .hero-mark { height: 92px; margin-bottom: 13px; }
+    .hero-sub { margin-top: 12px; font-size: clamp(12px, 3.4vw, 15px); white-space: nowrap; }
+    .hero-view { height: calc(var(--pw) * 0.4867 + 22px); }
+  }
+
+  /* WELCOME: below the sticky navigation */
+  section.welcome {
+    background: var(--cream);
+    padding: 8px 0 44px;
+    text-align: center;
+  }
+  .welcome-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 24px;
+  }
+  .welcome h2 {
+    font-size: clamp(25px, 4vw, 36px);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+  }
+  .welcome-text {
+    margin: 16px auto 0;
+    max-width: 620px;
+    font-size: clamp(16px, 2vw, 18px);
+    line-height: 1.6;
+    color: var(--ink-soft);
+    text-wrap: balance;
+  }
+  .welcome .pill-nav { margin-top: 24px; max-width: 100%; gap: 10px; }
+  .welcome .pill-nav a {
+    justify-content: center;
+    padding: 11px 18px;
+    border: 1px solid var(--sage);
+    background: var(--sage);
+    color: #FFF8EB;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    font-size: 14px;
+  }
+  .welcome .pill-nav a:nth-child(1),
+  .welcome .pill-nav a:nth-child(5) {
+    background: var(--rust);
+    border-color: var(--rust);
+  }
+  .welcome .pill-nav a:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #FFF8EB;
+  }
+  .welcome .pill-nav a:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+  @media (max-width: 460px) {
+    section.welcome { padding-bottom: 32px; }
+    .welcome h2 { font-size: 23px; }
+    .welcome .pill-nav { gap: 8px; }
+    .welcome .pill-nav a { padding: 10px 14px; font-size: 13px; }
+  }
+
+  .welcome-rules { margin-top: 12px; }
+
+  @media (min-width: 821px) {
+    .hero-mark { height: 100px; margin-bottom: 12px; }
+    .hero h1 { font-size: clamp(44px, 5vw, 76px); }
+    .hero-sub { margin-top: 12px; line-height: 1.3; }
+  }
+  @media (min-width: 821px) {
+    .hero-scrim {
+      background: linear-gradient(180deg,
+        rgba(28, 27, 25, 0.97) 0%,
+        rgba(28, 27, 25, 0.88) 16%,
+        rgba(28, 27, 25, 0.70) 27%,
+        rgba(28, 27, 25, 0.18) 36%,
+        rgba(42, 30, 23, 0.02) 46%,
+        rgba(42, 30, 23, 0.02) 92%,
+        rgba(28, 27, 25, 0.30) 100%);
+    }
+  }
+  @media (max-width: 460px) {
+    .welcome .pill-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+    .welcome .pill-nav a:last-child { grid-column: 1 / -1; justify-self: center; min-width: 48%; }
+  }
+  .rooms-bed { font-size: 0.9em; color: var(--muted); }
+  @media (min-width: 821px) {
+    .hero-scrim {
+      background: linear-gradient(180deg,
+        rgba(28, 27, 25, 0.97) 0%,
+        rgba(28, 27, 25, 0.88) 16%,
+        rgba(28, 27, 25, 0.70) 27%,
+        rgba(28, 27, 25, 0.18) 36%,
+        rgba(42, 30, 23, 0.02) 46%,
+        rgba(42, 30, 23, 0.02) 92%,
+        rgba(28, 27, 25, 0.30) 100%);
+    }
+  }
+  @media (max-width: 460px) {
+    .welcome .pill-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+    .welcome .pill-nav a:last-child { grid-column: 1 / -1; justify-self: center; min-width: 48%; }
+  }
 </style>
 </head>
 <body>
@@ -1035,17 +1193,8 @@
     <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/logo-cream.png" alt="Two Bar T brand mark" class="hero-mark">
     <h1>Two Bar T</h1>
     <p class="hero-sub">The Templeton Farm House</p>
-    <p class="hero-welcome">Welcome. We're so glad you're here. Everything you need for arriving, settling in, making morning coffee, meeting the animals, and exploring downtown Ennis is right here.</p>
-    <nav class="pill-nav" aria-label="Jump to section">
-      <a href="#arrival">Arrival</a>
-      <a href="#house">The House</a>
-      <a href="#coffee">Coffee &amp; Essentials</a>
-      <a href="#facts">Fun Facts</a>
-      <a href="#land">The Land &amp; Animals</a>
-      <a href="#ennis">Local Ennis</a>
-      <a href="#checkout">Checkout</a>
-    </nav>
   </div>
+  <div class="hero-view" aria-hidden="true"></div>
   <div class="hero-strip" aria-hidden="true"><i style="background:#8A5636"></i><i style="background:#D4BEA0"></i><i style="background:#334739"></i><i style="background:#1C1B19"></i></div>
 </header>
 
@@ -1060,7 +1209,6 @@
       <a href="#arrival">Arrival</a>
       <a href="#house">The House</a>
       <a href="#coffee">Coffee &amp; Essentials</a>
-      <a href="#facts">Fun Facts</a>
       <a href="#land">The Land</a>
       <a href="#ennis">Local Ennis</a>
       <a href="#checkout">Checkout</a>
@@ -1071,440 +1219,8 @@
 <main>
   <!-- STORY & BEFORE YOU COME -->
 
-  <div class="ranch-divider" aria-hidden="true"><svg class="wire" viewBox="0 0 410 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-<g fill="none" stroke="#8A5636" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke">
-<polyline points="0,50.00 5,50.86 10,51.59 15,52.10 20,52.30 25,52.16 30,51.72 35,51.02 40,50.18 45,49.31 50,48.54 55,47.98 60,47.72 65,47.78 70,48.17 75,48.82 80,49.65 85,50.52 90,51.32 95,51.93 100,52.26 105,52.26 110,51.93 115,51.32 120,50.52 125,49.65 130,48.82 135,48.17 140,47.78 145,47.72 150,47.98 155,48.54 160,49.31 165,50.18 170,51.02 175,51.72 180,52.16 185,52.30 190,52.10 195,51.59 200,50.86 205,50.00 210,49.14 215,48.41 220,47.90 225,47.70 230,47.84 235,48.28 240,48.98 245,49.82 250,50.69 255,51.46 260,52.02 265,52.28 270,52.22 275,51.83 280,51.18 285,50.35 290,49.48 295,48.68 300,48.07 305,47.74 310,47.74 315,48.07 320,48.68 325,49.48 330,50.35 335,51.18 340,51.83 345,52.22 350,52.28 355,52.02 360,51.46 365,50.69 370,49.82 375,48.98 380,48.28 385,47.84 390,47.70 395,47.90 400,48.41 405,49.14 410,50.00"/><polyline points="0,50.00 5,49.14 10,48.41 15,47.90 20,47.70 25,47.84 30,48.28 35,48.98 40,49.82 45,50.69 50,51.46 55,52.02 60,52.28 65,52.22 70,51.83 75,51.18 80,50.35 85,49.48 90,48.68 95,48.07 100,47.74 105,47.74 110,48.07 115,48.68 120,49.48 125,50.35 130,51.18 135,51.83 140,52.22 145,52.28 150,52.02 155,51.46 160,50.69 165,49.82 170,48.98 175,48.28 180,47.84 185,47.70 190,47.90 195,48.41 200,49.14 205,50.00 210,50.86 215,51.59 220,52.10 225,52.30 230,52.16 235,51.72 240,51.02 245,50.18 250,49.31 255,48.54 260,47.98 265,47.72 270,47.78 275,48.17 280,48.82 285,49.65 290,50.52 295,51.32 300,51.93 305,52.26 310,52.26 315,51.93 320,51.32 325,50.52 330,49.65 335,48.82 340,48.17 345,47.78 350,47.72 355,47.98 360,48.54 365,49.31 370,50.18 375,51.02 380,51.72 385,52.16 390,52.30 395,52.10 400,51.59 405,50.86 410,50.00"/><path d="M50 37 Q58 43 65 50 Q73 57 81 63 M50 63 Q59 56 65 50 Q72 43 80 37" />
-<path d="M59 44 Q70 42 70 54 M62 43 Q74 47 67 57"/><path d="M140 37 Q148 43 155 50 Q163 57 171 63 M140 63 Q149 56 155 50 Q162 43 170 37" />
-<path d="M149 44 Q160 42 160 54 M152 43 Q164 47 157 57"/><path d="M235 37 Q243 43 250 50 Q258 57 266 63 M235 63 Q244 56 250 50 Q257 43 265 37" />
-<path d="M244 44 Q255 42 255 54 M247 43 Q259 47 252 57"/><path d="M330 37 Q338 43 345 50 Q353 57 361 63 M330 63 Q339 56 345 50 Q352 43 360 37" />
-<path d="M339 44 Q350 42 350 54 M342 43 Q354 47 347 57"/></g></svg><svg class="rosette" width="56" height="56" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><polygon points="50.00,54.58 50.00,6.58 62.01,38.05" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 62.01,38.05 95.65,39.75" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 95.65,39.75 69.44,60.90" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 69.44,60.90 78.21,93.42" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 78.21,93.42 50.00,75.02" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 50.00,75.02 21.79,93.42" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 21.79,93.42 30.56,60.90" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 30.56,60.90 4.35,39.75" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 4.35,39.75 37.99,38.05" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 37.99,38.05 50.00,6.58" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,6.58 62.01,38.05 95.65,39.75 69.44,60.90 78.21,93.42 50.00,75.02 21.79,93.42 30.56,60.90 4.35,39.75 37.99,38.05" fill="none" stroke="#8A5636" stroke-width=".8" stroke-linejoin="round"/></svg><div class="flip"><svg class="wire" viewBox="0 0 410 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-<g fill="none" stroke="#8A5636" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke">
-<polyline points="0,50.00 5,50.86 10,51.59 15,52.10 20,52.30 25,52.16 30,51.72 35,51.02 40,50.18 45,49.31 50,48.54 55,47.98 60,47.72 65,47.78 70,48.17 75,48.82 80,49.65 85,50.52 90,51.32 95,51.93 100,52.26 105,52.26 110,51.93 115,51.32 120,50.52 125,49.65 130,48.82 135,48.17 140,47.78 145,47.72 150,47.98 155,48.54 160,49.31 165,50.18 170,51.02 175,51.72 180,52.16 185,52.30 190,52.10 195,51.59 200,50.86 205,50.00 210,49.14 215,48.41 220,47.90 225,47.70 230,47.84 235,48.28 240,48.98 245,49.82 250,50.69 255,51.46 260,52.02 265,52.28 270,52.22 275,51.83 280,51.18 285,50.35 290,49.48 295,48.68 300,48.07 305,47.74 310,47.74 315,48.07 320,48.68 325,49.48 330,50.35 335,51.18 340,51.83 345,52.22 350,52.28 355,52.02 360,51.46 365,50.69 370,49.82 375,48.98 380,48.28 385,47.84 390,47.70 395,47.90 400,48.41 405,49.14 410,50.00"/><polyline points="0,50.00 5,49.14 10,48.41 15,47.90 20,47.70 25,47.84 30,48.28 35,48.98 40,49.82 45,50.69 50,51.46 55,52.02 60,52.28 65,52.22 70,51.83 75,51.18 80,50.35 85,49.48 90,48.68 95,48.07 100,47.74 105,47.74 110,48.07 115,48.68 120,49.48 125,50.35 130,51.18 135,51.83 140,52.22 145,52.28 150,52.02 155,51.46 160,50.69 165,49.82 170,48.98 175,48.28 180,47.84 185,47.70 190,47.90 195,48.41 200,49.14 205,50.00 210,50.86 215,51.59 220,52.10 225,52.30 230,52.16 235,51.72 240,51.02 245,50.18 250,49.31 255,48.54 260,47.98 265,47.72 270,47.78 275,48.17 280,48.82 285,49.65 290,50.52 295,51.32 300,51.93 305,52.26 310,52.26 315,51.93 320,51.32 325,50.52 330,49.65 335,48.82 340,48.17 345,47.78 350,47.72 355,47.98 360,48.54 365,49.31 370,50.18 375,51.02 380,51.72 385,52.16 390,52.30 395,52.10 400,51.59 405,50.86 410,50.00"/><path d="M50 37 Q58 43 65 50 Q73 57 81 63 M50 63 Q59 56 65 50 Q72 43 80 37" />
-<path d="M59 44 Q70 42 70 54 M62 43 Q74 47 67 57"/><path d="M140 37 Q148 43 155 50 Q163 57 171 63 M140 63 Q149 56 155 50 Q162 43 170 37" />
-<path d="M149 44 Q160 42 160 54 M152 43 Q164 47 157 57"/><path d="M235 37 Q243 43 250 50 Q258 57 266 63 M235 63 Q244 56 250 50 Q257 43 265 37" />
-<path d="M244 44 Q255 42 255 54 M247 43 Q259 47 252 57"/><path d="M330 37 Q338 43 345 50 Q353 57 361 63 M330 63 Q339 56 345 50 Q352 43 360 37" />
-<path d="M339 44 Q350 42 350 54 M342 43 Q354 47 347 57"/></g></svg></div></div>
-
-  <section id="story">
-    <div class="wrap">
-      <div class="story-grid">
-        <div class="story-card">
-          <div class="story-emblem">
-            <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/logo-dark.png" alt="Two Bar T family brand">
-            <div>
-              <span>Four Generations of Texas Ranching</span>
-              <h3>The Two Bar T Brand</h3>
-            </div>
-          </div>
-          <p>The Two Bar T mark is a Templeton family ranching brand that goes back about four generations. Out here in Bristol, just northeast of Ennis, the farm house is a place for friends and family to slow down, sit on the porch, listen to the guineas, and enjoy the pasture.</p>
-          <p>Matt asked the state of Kansas, where his great-great-grandmother registered the Two Bar T brand, for the historical brand records. Kansas mailed him the paper copies it has kept since 1939, including her 1942 filing that shows the Two Bar T. He plans to frame them and hang them in the house.</p>
-          <p>We don't keep a long list of rules because we trust you. Make yourself at home, sleep wherever fits your group, and treat the place like a good friend's house rather than a rental.</p>
-        </div>
-
-        <div class="quick-facts">
-          <h3>Before You Come</h3>
-          <ul class="fact-list">
-            <li><strong>What we have:</strong> Sheets, towels, and kitchen basics are already here.</li>
-            <li><strong>What to bring:</strong> Your food, toiletries, and anything for the kids.</li>
-            <li><strong>Who can come:</strong> Only the people we talked about stay here. If you'd like to bring anyone else, just ask first.</li>
-            <li><strong>Door &amp; gate access:</strong> We send your MyQ gate access and back door combination directly before your trip. The Wi-Fi password is in <a href="#wifi">Coffee &amp; House Essentials</a>.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ARRIVAL -->
-
-  <div class="ranch-divider" aria-hidden="true"><svg class="wire" viewBox="0 0 410 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-<g fill="none" stroke="#8A5636" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke">
-<polyline points="0,50.00 5,50.86 10,51.59 15,52.10 20,52.30 25,52.16 30,51.72 35,51.02 40,50.18 45,49.31 50,48.54 55,47.98 60,47.72 65,47.78 70,48.17 75,48.82 80,49.65 85,50.52 90,51.32 95,51.93 100,52.26 105,52.26 110,51.93 115,51.32 120,50.52 125,49.65 130,48.82 135,48.17 140,47.78 145,47.72 150,47.98 155,48.54 160,49.31 165,50.18 170,51.02 175,51.72 180,52.16 185,52.30 190,52.10 195,51.59 200,50.86 205,50.00 210,49.14 215,48.41 220,47.90 225,47.70 230,47.84 235,48.28 240,48.98 245,49.82 250,50.69 255,51.46 260,52.02 265,52.28 270,52.22 275,51.83 280,51.18 285,50.35 290,49.48 295,48.68 300,48.07 305,47.74 310,47.74 315,48.07 320,48.68 325,49.48 330,50.35 335,51.18 340,51.83 345,52.22 350,52.28 355,52.02 360,51.46 365,50.69 370,49.82 375,48.98 380,48.28 385,47.84 390,47.70 395,47.90 400,48.41 405,49.14 410,50.00"/><polyline points="0,50.00 5,49.14 10,48.41 15,47.90 20,47.70 25,47.84 30,48.28 35,48.98 40,49.82 45,50.69 50,51.46 55,52.02 60,52.28 65,52.22 70,51.83 75,51.18 80,50.35 85,49.48 90,48.68 95,48.07 100,47.74 105,47.74 110,48.07 115,48.68 120,49.48 125,50.35 130,51.18 135,51.83 140,52.22 145,52.28 150,52.02 155,51.46 160,50.69 165,49.82 170,48.98 175,48.28 180,47.84 185,47.70 190,47.90 195,48.41 200,49.14 205,50.00 210,50.86 215,51.59 220,52.10 225,52.30 230,52.16 235,51.72 240,51.02 245,50.18 250,49.31 255,48.54 260,47.98 265,47.72 270,47.78 275,48.17 280,48.82 285,49.65 290,50.52 295,51.32 300,51.93 305,52.26 310,52.26 315,51.93 320,51.32 325,50.52 330,49.65 335,48.82 340,48.17 345,47.78 350,47.72 355,47.98 360,48.54 365,49.31 370,50.18 375,51.02 380,51.72 385,52.16 390,52.30 395,52.10 400,51.59 405,50.86 410,50.00"/><path d="M50 37 Q58 43 65 50 Q73 57 81 63 M50 63 Q59 56 65 50 Q72 43 80 37" />
-<path d="M59 44 Q70 42 70 54 M62 43 Q74 47 67 57"/><path d="M140 37 Q148 43 155 50 Q163 57 171 63 M140 63 Q149 56 155 50 Q162 43 170 37" />
-<path d="M149 44 Q160 42 160 54 M152 43 Q164 47 157 57"/><path d="M235 37 Q243 43 250 50 Q258 57 266 63 M235 63 Q244 56 250 50 Q257 43 265 37" />
-<path d="M244 44 Q255 42 255 54 M247 43 Q259 47 252 57"/><path d="M330 37 Q338 43 345 50 Q353 57 361 63 M330 63 Q339 56 345 50 Q352 43 360 37" />
-<path d="M339 44 Q350 42 350 54 M342 43 Q354 47 347 57"/></g></svg><svg class="rosette" width="56" height="56" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><polygon points="50.00,54.58 50.00,6.58 62.01,38.05" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 62.01,38.05 95.65,39.75" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 95.65,39.75 69.44,60.90" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 69.44,60.90 78.21,93.42" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 78.21,93.42 50.00,75.02" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 50.00,75.02 21.79,93.42" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 21.79,93.42 30.56,60.90" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 30.56,60.90 4.35,39.75" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 4.35,39.75 37.99,38.05" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 37.99,38.05 50.00,6.58" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,6.58 62.01,38.05 95.65,39.75 69.44,60.90 78.21,93.42 50.00,75.02 21.79,93.42 30.56,60.90 4.35,39.75 37.99,38.05" fill="none" stroke="#8A5636" stroke-width=".8" stroke-linejoin="round"/></svg><div class="flip"><svg class="wire" viewBox="0 0 410 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-<g fill="none" stroke="#8A5636" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke">
-<polyline points="0,50.00 5,50.86 10,51.59 15,52.10 20,52.30 25,52.16 30,51.72 35,51.02 40,50.18 45,49.31 50,48.54 55,47.98 60,47.72 65,47.78 70,48.17 75,48.82 80,49.65 85,50.52 90,51.32 95,51.93 100,52.26 105,52.26 110,51.93 115,51.32 120,50.52 125,49.65 130,48.82 135,48.17 140,47.78 145,47.72 150,47.98 155,48.54 160,49.31 165,50.18 170,51.02 175,51.72 180,52.16 185,52.30 190,52.10 195,51.59 200,50.86 205,50.00 210,49.14 215,48.41 220,47.90 225,47.70 230,47.84 235,48.28 240,48.98 245,49.82 250,50.69 255,51.46 260,52.02 265,52.28 270,52.22 275,51.83 280,51.18 285,50.35 290,49.48 295,48.68 300,48.07 305,47.74 310,47.74 315,48.07 320,48.68 325,49.48 330,50.35 335,51.18 340,51.83 345,52.22 350,52.28 355,52.02 360,51.46 365,50.69 370,49.82 375,48.98 380,48.28 385,47.84 390,47.70 395,47.90 400,48.41 405,49.14 410,50.00"/><polyline points="0,50.00 5,49.14 10,48.41 15,47.90 20,47.70 25,47.84 30,48.28 35,48.98 40,49.82 45,50.69 50,51.46 55,52.02 60,52.28 65,52.22 70,51.83 75,51.18 80,50.35 85,49.48 90,48.68 95,48.07 100,47.74 105,47.74 110,48.07 115,48.68 120,49.48 125,50.35 130,51.18 135,51.83 140,52.22 145,52.28 150,52.02 155,51.46 160,50.69 165,49.82 170,48.98 175,48.28 180,47.84 185,47.70 190,47.90 195,48.41 200,49.14 205,50.00 210,50.86 215,51.59 220,52.10 225,52.30 230,52.16 235,51.72 240,51.02 245,50.18 250,49.31 255,48.54 260,47.98 265,47.72 270,47.78 275,48.17 280,48.82 285,49.65 290,50.52 295,51.32 300,51.93 305,52.26 310,52.26 315,51.93 320,51.32 325,50.52 330,49.65 335,48.82 340,48.17 345,47.78 350,47.72 355,47.98 360,48.54 365,49.31 370,50.18 375,51.02 380,51.72 385,52.16 390,52.30 395,52.10 400,51.59 405,50.86 410,50.00"/><path d="M50 37 Q58 43 65 50 Q73 57 81 63 M50 63 Q59 56 65 50 Q72 43 80 37" />
-<path d="M59 44 Q70 42 70 54 M62 43 Q74 47 67 57"/><path d="M140 37 Q148 43 155 50 Q163 57 171 63 M140 63 Q149 56 155 50 Q162 43 170 37" />
-<path d="M149 44 Q160 42 160 54 M152 43 Q164 47 157 57"/><path d="M235 37 Q243 43 250 50 Q258 57 266 63 M235 63 Q244 56 250 50 Q257 43 265 37" />
-<path d="M244 44 Q255 42 255 54 M247 43 Q259 47 252 57"/><path d="M330 37 Q338 43 345 50 Q353 57 361 63 M330 63 Q339 56 345 50 Q352 43 360 37" />
-<path d="M339 44 Q350 42 350 54 M342 43 Q354 47 347 57"/></g></svg></div></div>
-
-  <section id="arrival" class="band-sand">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="section-kicker"><svg class="rosette" aria-hidden="true" focusable="false" width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><polygon points="50.00,54.58 50.00,6.58 62.01,38.05" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 62.01,38.05 95.65,39.75" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 95.65,39.75 69.44,60.90" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 69.44,60.90 78.21,93.42" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 78.21,93.42 50.00,75.02" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 50.00,75.02 21.79,93.42" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 21.79,93.42 30.56,60.90" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 30.56,60.90 4.35,39.75" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 4.35,39.75 37.99,38.05" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 37.99,38.05 50.00,6.58" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,6.58 62.01,38.05 95.65,39.75 69.44,60.90 78.21,93.42 50.00,75.02 21.79,93.42 30.56,60.90 4.35,39.75 37.99,38.05" fill="none" stroke="#8A5636" stroke-width=".8" stroke-linejoin="round"/></svg> Getting Started</div>
-        <h2>Arrival &amp; Getting In</h2>
-        <p>You made it. Here is how to find the turnoff, open the gate, and get settled without hunting for a signal.</p>
-      </div>
-
-      <div class="nav-banner">
-        <div>
-          <div class="nav-banner-label">Farm Address</div>
-          <div class="nav-banner-addr">1240 Union Hill Rd, Ennis, TX 75119</div>
-          <div class="nav-banner-note">Off FM 660 in Bristol, about 4 minutes from Bristol General Store.</div>
-        </div>
-        <div class="btn-row">
-          <a class="btn btn-primary" href="https://waze.com/ul?q=1240%20Union%20Hill%20Rd%2C%20Ennis%2C%20TX%2075119&amp;navigate=yes" target="_blank" rel="noopener noreferrer">Open in Waze</a>
-          <a class="btn btn-outline-light" href="https://maps.apple.com/?daddr=1240+Union+Hill+Rd,+Ennis,+TX+75119" target="_blank" rel="noopener noreferrer">Apple Maps</a>
-          <a class="btn btn-outline-light" href="https://www.google.com/maps/dir/?api=1&amp;destination=1240+Union+Hill+Rd,+Ennis,+TX+75119" target="_blank" rel="noopener noreferrer">Google Maps</a>
-        </div>
-      </div>
-
-      <div class="alert-box">
-        <strong>Cell signal heads-up:</strong> Service can dip once you turn onto Union Hill Rd. Screenshot your gate instructions and back door code before you leave Ennis, and open the MyQ app ahead of time.
-      </div>
-
-      <div class="steps-grid">
-        <div class="step-card">
-          <div class="step-num">1</div>
-          <h3>Spot the 1240 Mailbox</h3>
-          <p>Watch for the red-and-white Texas star 1240 mailbox right beside the wooden trash box at the road.</p>
-        </div>
-        <div class="step-card">
-          <div class="step-num">2</div>
-          <h3>Open &amp; Close the Gate</h3>
-          <p>Use the MyQ app or access instructions we sent you, and please close the gate behind you every single time.</p>
-        </div>
-        <div class="step-card">
-          <div class="step-num">3</div>
-          <h3>Park &amp; Head Inside</h3>
-          <p>Park anywhere on the gravel or driveway. The front door uses a key; the back door has a combination lock (code sent before arrival).</p>
-        </div>
-        <div class="step-card">
-          <div class="step-num">4</div>
-          <h3>Gate Doorbell</h3>
-          <p>If someone drives up to the gate while you're here, you'll hear a chime from the sound machine next to the entertainment center.</p>
-        </div>
-      </div>
-
-      <div class="photo-grid">
-        
-      <figure class="photo-card" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/arrival-mailbox.jpg" data-lightbox-title="1240 Mailbox Landmark" data-lightbox-caption="Watch for the red-and-white Texas star 1240 mailbox on Union Hill Rd." data-lightbox-group="arrival" data-lightbox-idx="0" tabindex="0" role="button" aria-label="Open photo: 1240 Mailbox Landmark">
-        <div class="photo-frame">
-          <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/arrival-mailbox.jpg" alt="1240 Mailbox Landmark" loading="lazy" decoding="async">
-          <span class="zoom-badge" aria-hidden="true">View</span>
-        </div>
-        <figcaption>
-          <strong>1240 Mailbox Landmark</strong>
-          <span>Watch for the red-and-white Texas star 1240 mailbox on Union Hill Rd.</span>
-        </figcaption>
-      </figure>
-
-      <figure class="photo-card" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/arrival-gate-closed.jpg" data-lightbox-title="Front Gate (Closed)" data-lightbox-caption="Use the MyQ app or gate instructions sent before your trip, and close it behind you every time." data-lightbox-group="arrival" data-lightbox-idx="1" tabindex="0" role="button" aria-label="Open photo: Front Gate (Closed)">
-        <div class="photo-frame">
-          <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/arrival-gate-closed.jpg" alt="Front Gate (Closed)" loading="lazy" decoding="async">
-          <span class="zoom-badge" aria-hidden="true">View</span>
-        </div>
-        <figcaption>
-          <strong>Front Gate (Closed)</strong>
-          <span>Use the MyQ app or gate instructions sent before your trip, and close it behind you every time.</span>
-        </figcaption>
-      </figure>
-
-      <figure class="photo-card" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/arrival-gate-open.jpg" data-lightbox-title="Gravel Drive" data-lightbox-caption="Once the gate opens, head straight up the gravel drive toward the house." data-lightbox-group="arrival" data-lightbox-idx="2" tabindex="0" role="button" aria-label="Open photo: Gravel Drive">
-        <div class="photo-frame">
-          <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/arrival-gate-open.jpg" alt="Gravel Drive" loading="lazy" decoding="async">
-          <span class="zoom-badge" aria-hidden="true">View</span>
-        </div>
-        <figcaption>
-          <strong>Gravel Drive</strong>
-          <span>Once the gate opens, head straight up the gravel drive toward the house.</span>
-        </figcaption>
-      </figure>
-
-      <figure class="photo-card photo-contain" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/arrival-myq-app.jpg" data-lightbox-title="MyQ Gate & Garage App" data-lightbox-caption="Check your MyQ access before turning onto Union Hill Rd in case cell signal dips." data-lightbox-group="arrival" data-lightbox-idx="3" tabindex="0" role="button" aria-label="Open photo: MyQ Gate & Garage App">
-        <div class="photo-frame">
-          <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/arrival-myq-app.jpg" alt="MyQ Gate & Garage App" loading="lazy" decoding="async">
-          <span class="zoom-badge" aria-hidden="true">View</span>
-        </div>
-        <figcaption>
-          <strong>MyQ Gate & Garage App</strong>
-          <span>Check your MyQ access before turning onto Union Hill Rd in case cell signal dips.</span>
-        </figcaption>
-      </figure>
-
-      <figure class="photo-card" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/arrival-garage.jpg" data-lightbox-title="Garage & Parking" data-lightbox-caption="Park anywhere on the gravel or driveway." data-lightbox-group="arrival" data-lightbox-idx="4" tabindex="0" role="button" aria-label="Open photo: Garage & Parking">
-        <div class="photo-frame">
-          <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/arrival-garage.jpg" alt="Garage & Parking" loading="lazy" decoding="async">
-          <span class="zoom-badge" aria-hidden="true">View</span>
-        </div>
-        <figcaption>
-          <strong>Garage & Parking</strong>
-          <span>Park anywhere on the gravel or driveway.</span>
-        </figcaption>
-      </figure>
-
-      <figure class="photo-card" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/arrival-trash-box.jpg" data-lightbox-title="Roadside Trash Box" data-lightbox-caption="Haul bagged trash down to the wooden TRASH ONLY box at the road before heading home." data-lightbox-group="arrival" data-lightbox-idx="5" tabindex="0" role="button" aria-label="Open photo: Roadside Trash Box">
-        <div class="photo-frame">
-          <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/arrival-trash-box.jpg" alt="Roadside Trash Box" loading="lazy" decoding="async">
-          <span class="zoom-badge" aria-hidden="true">View</span>
-        </div>
-        <figcaption>
-          <strong>Roadside Trash Box</strong>
-          <span>Haul bagged trash down to the wooden TRASH ONLY box at the road before heading home.</span>
-        </figcaption>
-      </figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- INSIDE THE HOUSE -->
-
-  <div class="ranch-divider" aria-hidden="true"><svg class="wire" viewBox="0 0 410 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-<g fill="none" stroke="#8A5636" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke">
-<polyline points="0,50.00 5,50.86 10,51.59 15,52.10 20,52.30 25,52.16 30,51.72 35,51.02 40,50.18 45,49.31 50,48.54 55,47.98 60,47.72 65,47.78 70,48.17 75,48.82 80,49.65 85,50.52 90,51.32 95,51.93 100,52.26 105,52.26 110,51.93 115,51.32 120,50.52 125,49.65 130,48.82 135,48.17 140,47.78 145,47.72 150,47.98 155,48.54 160,49.31 165,50.18 170,51.02 175,51.72 180,52.16 185,52.30 190,52.10 195,51.59 200,50.86 205,50.00 210,49.14 215,48.41 220,47.90 225,47.70 230,47.84 235,48.28 240,48.98 245,49.82 250,50.69 255,51.46 260,52.02 265,52.28 270,52.22 275,51.83 280,51.18 285,50.35 290,49.48 295,48.68 300,48.07 305,47.74 310,47.74 315,48.07 320,48.68 325,49.48 330,50.35 335,51.18 340,51.83 345,52.22 350,52.28 355,52.02 360,51.46 365,50.69 370,49.82 375,48.98 380,48.28 385,47.84 390,47.70 395,47.90 400,48.41 405,49.14 410,50.00"/><polyline points="0,50.00 5,49.14 10,48.41 15,47.90 20,47.70 25,47.84 30,48.28 35,48.98 40,49.82 45,50.69 50,51.46 55,52.02 60,52.28 65,52.22 70,51.83 75,51.18 80,50.35 85,49.48 90,48.68 95,48.07 100,47.74 105,47.74 110,48.07 115,48.68 120,49.48 125,50.35 130,51.18 135,51.83 140,52.22 145,52.28 150,52.02 155,51.46 160,50.69 165,49.82 170,48.98 175,48.28 180,47.84 185,47.70 190,47.90 195,48.41 200,49.14 205,50.00 210,50.86 215,51.59 220,52.10 225,52.30 230,52.16 235,51.72 240,51.02 245,50.18 250,49.31 255,48.54 260,47.98 265,47.72 270,47.78 275,48.17 280,48.82 285,49.65 290,50.52 295,51.32 300,51.93 305,52.26 310,52.26 315,51.93 320,51.32 325,50.52 330,49.65 335,48.82 340,48.17 345,47.78 350,47.72 355,47.98 360,48.54 365,49.31 370,50.18 375,51.02 380,51.72 385,52.16 390,52.30 395,52.10 400,51.59 405,50.86 410,50.00"/><path d="M50 37 Q58 43 65 50 Q73 57 81 63 M50 63 Q59 56 65 50 Q72 43 80 37" />
-<path d="M59 44 Q70 42 70 54 M62 43 Q74 47 67 57"/><path d="M140 37 Q148 43 155 50 Q163 57 171 63 M140 63 Q149 56 155 50 Q162 43 170 37" />
-<path d="M149 44 Q160 42 160 54 M152 43 Q164 47 157 57"/><path d="M235 37 Q243 43 250 50 Q258 57 266 63 M235 63 Q244 56 250 50 Q257 43 265 37" />
-<path d="M244 44 Q255 42 255 54 M247 43 Q259 47 252 57"/><path d="M330 37 Q338 43 345 50 Q353 57 361 63 M330 63 Q339 56 345 50 Q352 43 360 37" />
-<path d="M339 44 Q350 42 350 54 M342 43 Q354 47 347 57"/></g></svg><svg class="rosette" width="56" height="56" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><polygon points="50.00,54.58 50.00,6.58 62.01,38.05" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 62.01,38.05 95.65,39.75" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 95.65,39.75 69.44,60.90" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 69.44,60.90 78.21,93.42" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 78.21,93.42 50.00,75.02" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 50.00,75.02 21.79,93.42" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 21.79,93.42 30.56,60.90" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 30.56,60.90 4.35,39.75" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 4.35,39.75 37.99,38.05" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 37.99,38.05 50.00,6.58" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,6.58 62.01,38.05 95.65,39.75 69.44,60.90 78.21,93.42 50.00,75.02 21.79,93.42 30.56,60.90 4.35,39.75 37.99,38.05" fill="none" stroke="#8A5636" stroke-width=".8" stroke-linejoin="round"/></svg><div class="flip"><svg class="wire" viewBox="0 0 410 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-<g fill="none" stroke="#8A5636" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke">
-<polyline points="0,50.00 5,50.86 10,51.59 15,52.10 20,52.30 25,52.16 30,51.72 35,51.02 40,50.18 45,49.31 50,48.54 55,47.98 60,47.72 65,47.78 70,48.17 75,48.82 80,49.65 85,50.52 90,51.32 95,51.93 100,52.26 105,52.26 110,51.93 115,51.32 120,50.52 125,49.65 130,48.82 135,48.17 140,47.78 145,47.72 150,47.98 155,48.54 160,49.31 165,50.18 170,51.02 175,51.72 180,52.16 185,52.30 190,52.10 195,51.59 200,50.86 205,50.00 210,49.14 215,48.41 220,47.90 225,47.70 230,47.84 235,48.28 240,48.98 245,49.82 250,50.69 255,51.46 260,52.02 265,52.28 270,52.22 275,51.83 280,51.18 285,50.35 290,49.48 295,48.68 300,48.07 305,47.74 310,47.74 315,48.07 320,48.68 325,49.48 330,50.35 335,51.18 340,51.83 345,52.22 350,52.28 355,52.02 360,51.46 365,50.69 370,49.82 375,48.98 380,48.28 385,47.84 390,47.70 395,47.90 400,48.41 405,49.14 410,50.00"/><polyline points="0,50.00 5,49.14 10,48.41 15,47.90 20,47.70 25,47.84 30,48.28 35,48.98 40,49.82 45,50.69 50,51.46 55,52.02 60,52.28 65,52.22 70,51.83 75,51.18 80,50.35 85,49.48 90,48.68 95,48.07 100,47.74 105,47.74 110,48.07 115,48.68 120,49.48 125,50.35 130,51.18 135,51.83 140,52.22 145,52.28 150,52.02 155,51.46 160,50.69 165,49.82 170,48.98 175,48.28 180,47.84 185,47.70 190,47.90 195,48.41 200,49.14 205,50.00 210,50.86 215,51.59 220,52.10 225,52.30 230,52.16 235,51.72 240,51.02 245,50.18 250,49.31 255,48.54 260,47.98 265,47.72 270,47.78 275,48.17 280,48.82 285,49.65 290,50.52 295,51.32 300,51.93 305,52.26 310,52.26 315,51.93 320,51.32 325,50.52 330,49.65 335,48.82 340,48.17 345,47.78 350,47.72 355,47.98 360,48.54 365,49.31 370,50.18 375,51.02 380,51.72 385,52.16 390,52.30 395,52.10 400,51.59 405,50.86 410,50.00"/><path d="M50 37 Q58 43 65 50 Q73 57 81 63 M50 63 Q59 56 65 50 Q72 43 80 37" />
-<path d="M59 44 Q70 42 70 54 M62 43 Q74 47 67 57"/><path d="M140 37 Q148 43 155 50 Q163 57 171 63 M140 63 Q149 56 155 50 Q162 43 170 37" />
-<path d="M149 44 Q160 42 160 54 M152 43 Q164 47 157 57"/><path d="M235 37 Q243 43 250 50 Q258 57 266 63 M235 63 Q244 56 250 50 Q257 43 265 37" />
-<path d="M244 44 Q255 42 255 54 M247 43 Q259 47 252 57"/><path d="M330 37 Q338 43 345 50 Q353 57 361 63 M330 63 Q339 56 345 50 Q352 43 360 37" />
-<path d="M339 44 Q350 42 350 54 M342 43 Q354 47 347 57"/></g></svg></div></div>
-
-  <section id="house">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="section-kicker"><svg class="rosette" aria-hidden="true" focusable="false" width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><polygon points="50.00,54.58 50.00,6.58 62.01,38.05" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 62.01,38.05 95.65,39.75" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 95.65,39.75 69.44,60.90" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 69.44,60.90 78.21,93.42" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 78.21,93.42 50.00,75.02" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 50.00,75.02 21.79,93.42" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 21.79,93.42 30.56,60.90" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 30.56,60.90 4.35,39.75" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 4.35,39.75 37.99,38.05" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 37.99,38.05 50.00,6.58" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,6.58 62.01,38.05 95.65,39.75 69.44,60.90 78.21,93.42 50.00,75.02 21.79,93.42 30.56,60.90 4.35,39.75 37.99,38.05" fill="none" stroke="#8A5636" stroke-width=".8" stroke-linejoin="round"/></svg> Your Stay</div>
-        <h2>Inside the House</h2>
-        <p>Sleep wherever works best for your group. Every bed in the house is open to you. Tap any photo to open it full screen.</p>
-      </div>
-
-      <div class="rooms-card">
-        <h3>How the Rooms Work</h3>
-        <p class="rooms-sub">Room names and sleeping spots across both floors:</p>
-        <table class="rooms-table">
-          <thead>
-            <tr>
-              <th>Room</th>
-              <th>Where</th>
-              <th>Sleeps</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr><td>Bison Room</td><td>The primary bedroom (downstairs)</td><td>Primary bed</td></tr>
-            <tr><td>Bee Room</td><td>Upstairs, just to the left at the top of the stairs</td><td>Four, easily</td></tr>
-            <tr><td>Bluebonnet Room</td><td>Upstairs, on the far side of the loft</td><td>Four, easily</td></tr>
-            <tr><td>The Loft</td><td>Upstairs</td><td>Pull-out bed</td></tr>
-            <tr><td>Butterfly Room</td><td>Downstairs</td><td>Two twin beds</td></tr>
-          </tbody>
-        </table>
-        <div class="rooms-note">
-          <strong>Extra blankets &amp; pillows:</strong> Check the bedroom closets or the closet in the Bison Room. The kids' rooms are fine to use, just leave their toys and things where they are.
-        </div>
-      </div>
-
-      <div class="filter-bar" role="tablist" aria-label="Filter house photos">
-        <button class="filter-btn active" data-filter-target="house-grid" data-filter="all">All Rooms (16)</button>
-        <button class="filter-btn" data-filter-target="house-grid" data-filter="living">Living &amp; Kitchen (6)</button>
-        <button class="filter-btn" data-filter-target="house-grid" data-filter="bedrooms">Bedrooms &amp; Loft (6)</button>
-        <button class="filter-btn" data-filter-target="house-grid" data-filter="bathrooms">Bathrooms (4)</button>
-      </div>
-
-      <div class="photo-grid" id="house-grid">
-        
-      <figure class="photo-card" data-group="living" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/house-great-room.jpg" data-lightbox-title="The Great Room" data-lightbox-caption="Vaulted wood-plank ceiling, stone fireplace, and open pasture views from the loft overlook." data-lightbox-group="house" data-lightbox-idx="0" tabindex="0" role="button" aria-label="Open photo: The Great Room">
-        <div class="photo-frame">
-          <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/house-great-room.jpg" alt="The Great Room" loading="lazy" decoding="async">
-          <span class="zoom-badge" aria-hidden="true">View</span>
-        </div>
-        <figcaption>
-          <strong>The Great Room</strong>
-          <span>Vaulted wood-plank ceiling, stone fireplace, and open pasture views from the loft overlook.</span>
-        </figcaption>
-      </figure>
-
-      <figure class="photo-card" data-group="living" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/house-kitchen.jpg" data-lightbox-title="The Kitchen" data-lightbox-caption="Stocked with kitchen basics, spacious island seating, and warm pine cabinetry." data-lightbox-group="house" data-lightbox-idx="1" tabindex="0" role="button" aria-label="Open photo: The Kitchen">
-        <div class="photo-frame">
-          <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/house-kitchen.jpg" alt="The Kitchen" loading="lazy" decoding="async">
-          <span class="zoom-badge" aria-hidden="true">View</span>
-        </div>
-        <figcaption>
-          <strong>The Kitchen</strong>
-          <span>Stocked with kitchen basics, spacious island seating, and warm pine cabinetry.</span>
-        </figcaption>
-      </figure>
-
-      <figure class="photo-card" data-group="living" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/house-bar-dining.jpg" data-lightbox-title="Kitchen Bar & Dining" data-lightbox-caption="Bar seating and the sunlit dining room overlooking the pasture." data-lightbox-group="house" data-lightbox-idx="2" tabindex="0" role="button" aria-label="Open photo: Kitchen Bar & Dining">
-        <div class="photo-frame">
-          <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/house-bar-dining.jpg" alt="Kitchen Bar & Dining" loading="lazy" decoding="async">
-          <span class="zoom-badge" aria-hidden="true">View</span>
-        </div>
-        <figcaption>
-          <strong>Kitchen Bar & Dining</strong>
-          <span>Bar seating and the sunlit dining room overlooking the pasture.</span>
-        </figcaption>
-      </figure>
-
-      <figure class="photo-card" data-group="living" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/house-entry-piano.jpg" data-lightbox-title="Entryway, Piano & Guitar" data-lightbox-caption="Front entry with upright piano and acoustic guitar." data-lightbox-group="house" data-lightbox-idx="3" tabindex="0" role="button" aria-label="Open photo: Entryway, Piano & Guitar">
-        <div class="photo-frame">
-          <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/house-entry-piano.jpg" alt="Entryway, Piano & Guitar" loading="lazy" decoding="async">
-          <span class="zoom-badge" aria-hidden="true">View</span>
-        </div>
-        <figcaption>
-          <strong>Entryway, Piano & Guitar</strong>
-          <span>Front entry with upright piano and acoustic guitar.</span>
-        </figcaption>
-      </figure>
-
-      <figure class="photo-card" data-group="living" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/house-entry-bench.jpg" data-lightbox-title="Entry Bench" data-lightbox-caption="Drop bags and kick off muddy boots right inside the door." data-lightbox-group="house" data-lightbox-idx="4" tabindex="0" role="button" aria-label="Open photo: Entry Bench">
-        <div class="photo-frame">
-          <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/house-entry-bench.jpg" alt="Entry Bench" loading="lazy" decoding="async">
-          <span class="zoom-badge" aria-hidden="true">View</span>
-        </div>
-        <figcaption>
-          <strong>Entry Bench</strong>
-          <span>Drop bags and kick off muddy boots right inside the door.</span>
-        </figcaption>
-      </figure>
-
-      <figure class="photo-card" data-group="living" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/house-stairs-sign.jpg" data-lightbox-title="Upstairs Stairs" data-lightbox-caption="No shoes, clean feet beyond this point." data-lightbox-group="house" data-lightbox-idx="5" tabindex="0" role="button" aria-label="Open photo: Upstairs Stairs">
-        <div class="photo-frame">
-          <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/house-stairs-sign.jpg" alt="Upstairs Stairs" loading="lazy" decoding="async">
-          <span class="zoom-badge" aria-hidden="true">View</span>
-        </div>
-        <figcaption>
-          <strong>Upstairs Stairs</strong>
-          <span>No shoes, clean feet beyond this point.</span>
-        </figcaption>
-      </figure>
-
-      <figure class="photo-card" data-group="bedrooms" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/room-bison-primary.jpg" data-lightbox-title="Bison Room (Primary)" data-lightbox-caption="Downstairs primary bedroom with wood-plank ceiling, reading nook, and pasture views." data-lightbox-group="house" data-lightbox-idx="6" tabindex="0" role="button" aria-label="Open photo: Bison Room (Primary)">
-        <div class="photo-frame">
-          <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/room-bison-primary.jpg" alt="Bison Room (Primary)" loading="lazy" decoding="async">
-          <span class="zoom-badge" aria-hidden="true">View</span>
-        </div>
-        <figcaption>
-          <strong>Bison Room (Primary)</strong>
-          <span>Downstairs primary bedroom with wood-plank ceiling, reading nook, and pasture views.</span>
-        </figcaption>
-      </figure>
-
-      <figure class="photo-card" data-group="bedrooms" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/room-bee-upstairs.jpg" data-lightbox-title="Bee Room (Upstairs)" data-lightbox-caption="Just to the left at the top of the stairs. Sleeps four easily with queen and bunk beds." data-lightbox-group="house" data-lightbox-idx="7" tabindex="0" role="button" aria-label="Open photo: Bee Room (Upstairs)">
-        <div class="photo-frame">
-          <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/room-bee-upstairs.jpg" alt="Bee Room (Upstairs)" loading="lazy" decoding="async">
-          <span class="zoom-badge" aria-hidden="true">View</span>
-        </div>
-        <figcaption>
-          <strong>Bee Room (Upstairs)</strong>
-          <span>Just to the left at the top of the stairs. Sleeps four easily with queen and bunk beds.</span>
-        </figcaption>
-      </figure>
-
-      <figure class="photo-card" data-group="bedrooms" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/room-loft.jpg" data-lightbox-title="The Loft (Upstairs)" data-lightbox-caption="Skylit upstairs hangout with a pull-out bed." data-lightbox-group="house" data-lightbox-idx="8" tabindex="0" role="button" aria-label="Open photo: The Loft (Upstairs)">
-        <div class="photo-frame">
-          <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/room-loft.jpg" alt="The Loft (Upstairs)" loading="lazy" decoding="async">
-          <span class="zoom-badge" aria-hidden="true">View</span>
-        </div>
-        <figcaption>
-          <strong>The Loft (Upstairs)</strong>
-          <span>Skylit upstairs hangout with a pull-out bed.</span>
-        </figcaption>
-      </figure>
-
-      <figure class="photo-card" data-group="bedrooms" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/room-desk-nook.jpg" data-lightbox-title="Upstairs Desk Nook" data-lightbox-caption="Quiet sunlit desk looking straight out over the pond and pasture." data-lightbox-group="house" data-lightbox-idx="9" tabindex="0" role="button" aria-label="Open photo: Upstairs Desk Nook">
-        <div class="photo-frame">
-          <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/room-desk-nook.jpg" alt="Upstairs Desk Nook" loading="lazy" decoding="async">
-          <span class="zoom-badge" aria-hidden="true">View</span>
-        </div>
-        <figcaption>
-          <strong>Upstairs Desk Nook</strong>
-          <span>Quiet sunlit desk looking straight out over the pond and pasture.</span>
-        </figcaption>
-      </figure>
-
-      <figure class="photo-card" data-group="bedrooms" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/room-butterfly-twins.jpg" data-lightbox-title="Butterfly Room (Downstairs)" data-lightbox-caption="Downstairs bedroom with two twin beds." data-lightbox-group="house" data-lightbox-idx="10" tabindex="0" role="button" aria-label="Open photo: Butterfly Room (Downstairs)">
-        <div class="photo-frame">
-          <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/room-butterfly-twins.jpg" alt="Butterfly Room (Downstairs)" loading="lazy" decoding="async">
-          <span class="zoom-badge" aria-hidden="true">View</span>
-        </div>
-        <figcaption>
-          <strong>Butterfly Room (Downstairs)</strong>
-          <span>Downstairs bedroom with two twin beds.</span>
-        </figcaption>
-      </figure>
-
-      <figure class="photo-card" data-group="bedrooms" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/room-butterfly-vanity.jpg" data-lightbox-title="Butterfly Room Vanity" data-lightbox-caption="Vintage wood vanity in the downstairs twin room." data-lightbox-group="house" data-lightbox-idx="11" tabindex="0" role="button" aria-label="Open photo: Butterfly Room Vanity">
-        <div class="photo-frame">
-          <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/room-butterfly-vanity.jpg" alt="Butterfly Room Vanity" loading="lazy" decoding="async">
-          <span class="zoom-badge" aria-hidden="true">View</span>
-        </div>
-        <figcaption>
-          <strong>Butterfly Room Vanity</strong>
-          <span>Vintage wood vanity in the downstairs twin room.</span>
-        </figcaption>
-      </figure>
-
-      <figure class="photo-card" data-group="bathrooms" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/room-primary-bath-tub.jpg" data-lightbox-title="Primary Bath" data-lightbox-caption="Corner soaking tub and glass-block walk-in shower off the Bison Room." data-lightbox-group="house" data-lightbox-idx="12" tabindex="0" role="button" aria-label="Open photo: Primary Bath">
-        <div class="photo-frame">
-          <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/room-primary-bath-tub.jpg" alt="Primary Bath" loading="lazy" decoding="async">
-          <span class="zoom-badge" aria-hidden="true">View</span>
-        </div>
-        <figcaption>
-          <strong>Primary Bath</strong>
-          <span>Corner soaking tub and glass-block walk-in shower off the Bison Room.</span>
-        </figcaption>
-      </figure>
-
-      <figure class="photo-card" data-group="bathrooms" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/room-primary-bath-vanity.jpg" data-lightbox-title="Primary Bath Vanity" data-lightbox-caption="Warm wood vanity and tall linen storage." data-lightbox-group="house" data-lightbox-idx="13" tabindex="0" role="button" aria-label="Open photo: Primary Bath Vanity">
-        <div class="photo-frame">
-          <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/room-primary-bath-vanity.jpg" alt="Primary Bath Vanity" loading="lazy" decoding="async">
-          <span class="zoom-badge" aria-hidden="true">View</span>
-        </div>
-        <figcaption>
-          <strong>Primary Bath Vanity</strong>
-          <span>Warm wood vanity and tall linen storage.</span>
-        </figcaption>
-      </figure>
-
-      <figure class="photo-card" data-group="bathrooms" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/room-guest-bath.jpg" data-lightbox-title="Full Guest Bath" data-lightbox-caption="Tub/shower combo and pine cabinetry." data-lightbox-group="house" data-lightbox-idx="14" tabindex="0" role="button" aria-label="Open photo: Full Guest Bath">
-        <div class="photo-frame">
-          <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/room-guest-bath.jpg" alt="Full Guest Bath" loading="lazy" decoding="async">
-          <span class="zoom-badge" aria-hidden="true">View</span>
-        </div>
-        <figcaption>
-          <strong>Full Guest Bath</strong>
-          <span>Tub/shower combo and pine cabinetry.</span>
-        </figcaption>
-      </figure>
-
-      <figure class="photo-card" data-group="bathrooms" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/room-guest-vanity.jpg" data-lightbox-title="Guest Vanity" data-lightbox-caption="Additional guest bathroom vanity." data-lightbox-group="house" data-lightbox-idx="15" tabindex="0" role="button" aria-label="Open photo: Guest Vanity">
-        <div class="photo-frame">
-          <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/room-guest-vanity.jpg" alt="Guest Vanity" loading="lazy" decoding="async">
-          <span class="zoom-badge" aria-hidden="true">View</span>
-        </div>
-        <figcaption>
-          <strong>Guest Vanity</strong>
-          <span>Additional guest bathroom vanity.</span>
-        </figcaption>
-      </figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- COFFEE BAR & HOUSE ESSENTIALS -->
-
-  <div class="ranch-divider" aria-hidden="true"><svg class="wire" viewBox="0 0 410 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-<g fill="none" stroke="#8A5636" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke">
-<polyline points="0,50.00 5,50.86 10,51.59 15,52.10 20,52.30 25,52.16 30,51.72 35,51.02 40,50.18 45,49.31 50,48.54 55,47.98 60,47.72 65,47.78 70,48.17 75,48.82 80,49.65 85,50.52 90,51.32 95,51.93 100,52.26 105,52.26 110,51.93 115,51.32 120,50.52 125,49.65 130,48.82 135,48.17 140,47.78 145,47.72 150,47.98 155,48.54 160,49.31 165,50.18 170,51.02 175,51.72 180,52.16 185,52.30 190,52.10 195,51.59 200,50.86 205,50.00 210,49.14 215,48.41 220,47.90 225,47.70 230,47.84 235,48.28 240,48.98 245,49.82 250,50.69 255,51.46 260,52.02 265,52.28 270,52.22 275,51.83 280,51.18 285,50.35 290,49.48 295,48.68 300,48.07 305,47.74 310,47.74 315,48.07 320,48.68 325,49.48 330,50.35 335,51.18 340,51.83 345,52.22 350,52.28 355,52.02 360,51.46 365,50.69 370,49.82 375,48.98 380,48.28 385,47.84 390,47.70 395,47.90 400,48.41 405,49.14 410,50.00"/><polyline points="0,50.00 5,49.14 10,48.41 15,47.90 20,47.70 25,47.84 30,48.28 35,48.98 40,49.82 45,50.69 50,51.46 55,52.02 60,52.28 65,52.22 70,51.83 75,51.18 80,50.35 85,49.48 90,48.68 95,48.07 100,47.74 105,47.74 110,48.07 115,48.68 120,49.48 125,50.35 130,51.18 135,51.83 140,52.22 145,52.28 150,52.02 155,51.46 160,50.69 165,49.82 170,48.98 175,48.28 180,47.84 185,47.70 190,47.90 195,48.41 200,49.14 205,50.00 210,50.86 215,51.59 220,52.10 225,52.30 230,52.16 235,51.72 240,51.02 245,50.18 250,49.31 255,48.54 260,47.98 265,47.72 270,47.78 275,48.17 280,48.82 285,49.65 290,50.52 295,51.32 300,51.93 305,52.26 310,52.26 315,51.93 320,51.32 325,50.52 330,49.65 335,48.82 340,48.17 345,47.78 350,47.72 355,47.98 360,48.54 365,49.31 370,50.18 375,51.02 380,51.72 385,52.16 390,52.30 395,52.10 400,51.59 405,50.86 410,50.00"/><path d="M50 37 Q58 43 65 50 Q73 57 81 63 M50 63 Q59 56 65 50 Q72 43 80 37" />
-<path d="M59 44 Q70 42 70 54 M62 43 Q74 47 67 57"/><path d="M140 37 Q148 43 155 50 Q163 57 171 63 M140 63 Q149 56 155 50 Q162 43 170 37" />
-<path d="M149 44 Q160 42 160 54 M152 43 Q164 47 157 57"/><path d="M235 37 Q243 43 250 50 Q258 57 266 63 M235 63 Q244 56 250 50 Q257 43 265 37" />
-<path d="M244 44 Q255 42 255 54 M247 43 Q259 47 252 57"/><path d="M330 37 Q338 43 345 50 Q353 57 361 63 M330 63 Q339 56 345 50 Q352 43 360 37" />
-<path d="M339 44 Q350 42 350 54 M342 43 Q354 47 347 57"/></g></svg><svg class="rosette" width="56" height="56" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><polygon points="50.00,54.58 50.00,6.58 62.01,38.05" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 62.01,38.05 95.65,39.75" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 95.65,39.75 69.44,60.90" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 69.44,60.90 78.21,93.42" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 78.21,93.42 50.00,75.02" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 50.00,75.02 21.79,93.42" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 21.79,93.42 30.56,60.90" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 30.56,60.90 4.35,39.75" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 4.35,39.75 37.99,38.05" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 37.99,38.05 50.00,6.58" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,6.58 62.01,38.05 95.65,39.75 69.44,60.90 78.21,93.42 50.00,75.02 21.79,93.42 30.56,60.90 4.35,39.75 37.99,38.05" fill="none" stroke="#8A5636" stroke-width=".8" stroke-linejoin="round"/></svg><div class="flip"><svg class="wire" viewBox="0 0 410 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-<g fill="none" stroke="#8A5636" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke">
-<polyline points="0,50.00 5,50.86 10,51.59 15,52.10 20,52.30 25,52.16 30,51.72 35,51.02 40,50.18 45,49.31 50,48.54 55,47.98 60,47.72 65,47.78 70,48.17 75,48.82 80,49.65 85,50.52 90,51.32 95,51.93 100,52.26 105,52.26 110,51.93 115,51.32 120,50.52 125,49.65 130,48.82 135,48.17 140,47.78 145,47.72 150,47.98 155,48.54 160,49.31 165,50.18 170,51.02 175,51.72 180,52.16 185,52.30 190,52.10 195,51.59 200,50.86 205,50.00 210,49.14 215,48.41 220,47.90 225,47.70 230,47.84 235,48.28 240,48.98 245,49.82 250,50.69 255,51.46 260,52.02 265,52.28 270,52.22 275,51.83 280,51.18 285,50.35 290,49.48 295,48.68 300,48.07 305,47.74 310,47.74 315,48.07 320,48.68 325,49.48 330,50.35 335,51.18 340,51.83 345,52.22 350,52.28 355,52.02 360,51.46 365,50.69 370,49.82 375,48.98 380,48.28 385,47.84 390,47.70 395,47.90 400,48.41 405,49.14 410,50.00"/><polyline points="0,50.00 5,49.14 10,48.41 15,47.90 20,47.70 25,47.84 30,48.28 35,48.98 40,49.82 45,50.69 50,51.46 55,52.02 60,52.28 65,52.22 70,51.83 75,51.18 80,50.35 85,49.48 90,48.68 95,48.07 100,47.74 105,47.74 110,48.07 115,48.68 120,49.48 125,50.35 130,51.18 135,51.83 140,52.22 145,52.28 150,52.02 155,51.46 160,50.69 165,49.82 170,48.98 175,48.28 180,47.84 185,47.70 190,47.90 195,48.41 200,49.14 205,50.00 210,50.86 215,51.59 220,52.10 225,52.30 230,52.16 235,51.72 240,51.02 245,50.18 250,49.31 255,48.54 260,47.98 265,47.72 270,47.78 275,48.17 280,48.82 285,49.65 290,50.52 295,51.32 300,51.93 305,52.26 310,52.26 315,51.93 320,51.32 325,50.52 330,49.65 335,48.82 340,48.17 345,47.78 350,47.72 355,47.98 360,48.54 365,49.31 370,50.18 375,51.02 380,51.72 385,52.16 390,52.30 395,52.10 400,51.59 405,50.86 410,50.00"/><path d="M50 37 Q58 43 65 50 Q73 57 81 63 M50 63 Q59 56 65 50 Q72 43 80 37" />
-<path d="M59 44 Q70 42 70 54 M62 43 Q74 47 67 57"/><path d="M140 37 Q148 43 155 50 Q163 57 171 63 M140 63 Q149 56 155 50 Q162 43 170 37" />
-<path d="M149 44 Q160 42 160 54 M152 43 Q164 47 157 57"/><path d="M235 37 Q243 43 250 50 Q258 57 266 63 M235 63 Q244 56 250 50 Q257 43 265 37" />
-<path d="M244 44 Q255 42 255 54 M247 43 Q259 47 252 57"/><path d="M330 37 Q338 43 345 50 Q353 57 361 63 M330 63 Q339 56 345 50 Q352 43 360 37" />
-<path d="M339 44 Q350 42 350 54 M342 43 Q354 47 347 57"/></g></svg></div></div>
-
-  <section id="coffee" class="band-sand">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="section-kicker"><svg class="rosette" aria-hidden="true" focusable="false" width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><polygon points="50.00,54.58 50.00,6.58 62.01,38.05" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 62.01,38.05 95.65,39.75" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 95.65,39.75 69.44,60.90" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 69.44,60.90 78.21,93.42" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 78.21,93.42 50.00,75.02" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 50.00,75.02 21.79,93.42" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 21.79,93.42 30.56,60.90" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 30.56,60.90 4.35,39.75" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 4.35,39.75 37.99,38.05" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 37.99,38.05 50.00,6.58" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,6.58 62.01,38.05 95.65,39.75 69.44,60.90 78.21,93.42 50.00,75.02 21.79,93.42 30.56,60.90 4.35,39.75 37.99,38.05" fill="none" stroke="#8A5636" stroke-width=".8" stroke-linejoin="round"/></svg> Morning Coffee &amp; House Notes</div>
+  <section class="welcome" aria-labelledby="welcome-title">
+    
         <h2>Coffee Bar &amp; House Essentials</h2>
         <p>You have two ways to make coffee in the morning: fresh-ground espresso on the Breville Barista Pro, or a quick single-serve pod on the Nespresso CitiZ with the Aeroccino 3 frother.</p>
       </div>
@@ -1543,40 +1259,33 @@
       <figure class="photo-card" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/coffee-bar-full.jpg" data-lightbox-title="The Coffee Bar" data-lightbox-caption="Nespresso CitiZ on the left, Aeroccino 3 frother and Lavazza whole beans in the middle, Breville Barista Pro on the right." data-lightbox-group="coffee" data-lightbox-idx="0" tabindex="0" role="button" aria-label="Open photo: The Coffee Bar">
         <div class="photo-frame">
           <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/coffee-bar-full.jpg" alt="The Coffee Bar" loading="lazy" decoding="async">
-          <span class="zoom-badge" aria-hidden="true">View</span>
         </div>
         <figcaption>
           <strong>The Coffee Bar</strong>
-          <span>Nespresso CitiZ on the left, Aeroccino 3 frother and Lavazza whole beans in the middle, Breville Barista Pro on the right.</span>
         </figcaption>
       </figure>
 
       <figure class="photo-card" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/coffee-breville-pro.jpg" data-lightbox-title="Breville Barista Pro (BES878)" data-lightbox-caption="Built-in burr grinder, 3-second heat-up, 1-cup and 2-cup espresso shots, plus steam wand." data-lightbox-group="coffee" data-lightbox-idx="1" tabindex="0" role="button" aria-label="Open photo: Breville Barista Pro (BES878)">
         <div class="photo-frame">
           <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/coffee-breville-pro.jpg" alt="Breville Barista Pro (BES878)" loading="lazy" decoding="async">
-          <span class="zoom-badge" aria-hidden="true">View</span>
         </div>
         <figcaption>
           <strong>Breville Barista Pro (BES878)</strong>
-          <span>Built-in burr grinder, 3-second heat-up, 1-cup and 2-cup espresso shots, plus steam wand.</span>
         </figcaption>
       </figure>
 
       <figure class="photo-card" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/coffee-nespresso-citiz.jpg" data-lightbox-title="Nespresso CitiZ" data-lightbox-caption="Quick single-serve OriginalLine espresso and lungo pods in the glass jar." data-lightbox-group="coffee" data-lightbox-idx="2" tabindex="0" role="button" aria-label="Open photo: Nespresso CitiZ">
         <div class="photo-frame">
           <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/coffee-nespresso-citiz.jpg" alt="Nespresso CitiZ" loading="lazy" decoding="async">
-          <span class="zoom-badge" aria-hidden="true">View</span>
         </div>
         <figcaption>
           <strong>Nespresso CitiZ</strong>
-          <span>Quick single-serve OriginalLine espresso and lungo pods in the glass jar.</span>
         </figcaption>
       </figure>
 
       <figure class="photo-card" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/essentials-thermostat.jpg" data-lightbox-title="Thermostats" data-lightbox-caption="Two thermostats (upstairs and downstairs). Set them to whatever feels comfortable during your stay." data-lightbox-group="coffee" data-lightbox-idx="3" tabindex="0" role="button" aria-label="Open photo: Thermostats">
         <div class="photo-frame">
           <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/essentials-thermostat.jpg" alt="Thermostats" loading="lazy" decoding="async">
-          <span class="zoom-badge" aria-hidden="true">View</span>
         </div>
         <figcaption>
           <strong>Thermostats</strong>
@@ -1636,63 +1345,7 @@
 <path d="M244 44 Q255 42 255 54 M247 43 Q259 47 252 57"/><path d="M330 37 Q338 43 345 50 Q353 57 361 63 M330 63 Q339 56 345 50 Q352 43 360 37" />
 <path d="M339 44 Q350 42 350 54 M342 43 Q354 47 347 57"/></g></svg></div></div>
 
-  <!-- FUN FACTS -->
-  <section id="facts">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="section-kicker"><svg class="rosette" aria-hidden="true" focusable="false" width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><polygon points="50.00,54.58 50.00,6.58 62.01,38.05" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 62.01,38.05 95.65,39.75" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 95.65,39.75 69.44,60.90" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 69.44,60.90 78.21,93.42" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 78.21,93.42 50.00,75.02" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 50.00,75.02 21.79,93.42" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 21.79,93.42 30.56,60.90" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 30.56,60.90 4.35,39.75" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 4.35,39.75 37.99,38.05" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 37.99,38.05 50.00,6.58" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,6.58 62.01,38.05 95.65,39.75 69.44,60.90 78.21,93.42 50.00,75.02 21.79,93.42 30.56,60.90 4.35,39.75 37.99,38.05" fill="none" stroke="#8A5636" stroke-width=".8" stroke-linejoin="round"/></svg> Little Details</div>
-        <h2>Around the House: Fun Facts</h2>
-        <p>A few of the stories and small touches that make Two Bar T feel like Two Bar T.</p>
-      </div>
-
-      <div class="facts-grid">
-        <article class="fact-card fact-card-photo">
-          <figure class="photo-card fact-photo" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/detail-door-star.jpg" data-lightbox-title="Stars Everywhere" data-lightbox-caption="A carved wooden star set into the corner of a doorway." data-lightbox-group="facts" data-lightbox-idx="0" tabindex="0" role="button" aria-label="Open photo: carved wooden star over a doorway">
-            <div class="photo-frame">
-              <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/detail-door-star.jpg" alt="Carved wooden star in the corner of a doorway at Two Bar T" loading="lazy" decoding="async">
-              <span class="zoom-badge" aria-hidden="true">View</span>
-            </div>
-          </figure>
-          <div class="fact-body">
-            <h3>Stars Everywhere</h3>
-            <p>When Matt and Chelsea first walked through the house, they fell in love with the stars tucked into every corner: carved wooden stars over all the doorways, plus stars on the sconces, the cabinet pulls, and the living room light fixtures.</p>
-          </div>
-        </article>
-
-        <article class="fact-card">
-          <div class="fact-body">
-            <span class="fact-icon" aria-hidden="true"><svg class="rosette" width="34" height="34" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><polygon points="50.00,54.58 50.00,6.58 62.01,38.05" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 62.01,38.05 95.65,39.75" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 95.65,39.75 69.44,60.90" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 69.44,60.90 78.21,93.42" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 78.21,93.42 50.00,75.02" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 50.00,75.02 21.79,93.42" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 21.79,93.42 30.56,60.90" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 30.56,60.90 4.35,39.75" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 4.35,39.75 37.99,38.05" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 37.99,38.05 50.00,6.58" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,6.58 62.01,38.05 95.65,39.75 69.44,60.90 78.21,93.42 50.00,75.02 21.79,93.42 30.56,60.90 4.35,39.75 37.99,38.05" fill="none" stroke="#8A5636" stroke-width=".8" stroke-linejoin="round"/></svg></span>
-            <h3>The Dinner Triangle</h3>
-            <p>Outside hangs a real iron dinner triangle that Kennedy dug up in the side yard while burying a dead woodpecker. Give it a ring when dinner is ready and everyone comes running.</p>
-          </div>
-        </article>
-
-        <article class="fact-card">
-          <div class="fact-body">
-            <span class="fact-icon" aria-hidden="true"><svg class="rosette" width="34" height="34" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><polygon points="50.00,54.58 50.00,6.58 62.01,38.05" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 62.01,38.05 95.65,39.75" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 95.65,39.75 69.44,60.90" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 69.44,60.90 78.21,93.42" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 78.21,93.42 50.00,75.02" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 50.00,75.02 21.79,93.42" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 21.79,93.42 30.56,60.90" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 30.56,60.90 4.35,39.75" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 4.35,39.75 37.99,38.05" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 37.99,38.05 50.00,6.58" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,6.58 62.01,38.05 95.65,39.75 69.44,60.90 78.21,93.42 50.00,75.02 21.79,93.42 30.56,60.90 4.35,39.75 37.99,38.05" fill="none" stroke="#8A5636" stroke-width=".8" stroke-linejoin="round"/></svg></span>
-            <h3>Built for Hosting Families</h3>
-            <p>The downstairs primary, the Bison Room, has its own bath, and both upstairs bedrooms have full baths attached. The mirrored upstairs bunk rooms, the Bee Room and the Bluebonnet Room, let families share one room or spread across floors. The loft has space for air mattresses, and the walk-in closets upstairs double as quiet pack-and-play nooks for babies.</p>
-          </div>
-        </article>
-
-        <article class="fact-card">
-          <div class="fact-body">
-            <span class="fact-icon" aria-hidden="true"><svg class="rosette" width="34" height="34" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><polygon points="50.00,54.58 50.00,6.58 62.01,38.05" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 62.01,38.05 95.65,39.75" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 95.65,39.75 69.44,60.90" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 69.44,60.90 78.21,93.42" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 78.21,93.42 50.00,75.02" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 50.00,75.02 21.79,93.42" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 21.79,93.42 30.56,60.90" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 30.56,60.90 4.35,39.75" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 4.35,39.75 37.99,38.05" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 37.99,38.05 50.00,6.58" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,6.58 62.01,38.05 95.65,39.75 69.44,60.90 78.21,93.42 50.00,75.02 21.79,93.42 30.56,60.90 4.35,39.75 37.99,38.05" fill="none" stroke="#8A5636" stroke-width=".8" stroke-linejoin="round"/></svg></span>
-            <h3>1960s Animal Heads</h3>
-            <p>Upstairs you'll find a couple of vintage 1960s animal heads, collected and gifted by Chelsea's brother.</p>
-          </div>
-        </article>
-
-        <article class="fact-card">
-          <div class="fact-body">
-            <span class="fact-icon" aria-hidden="true"><svg class="rosette" width="34" height="34" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><polygon points="50.00,54.58 50.00,6.58 62.01,38.05" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 62.01,38.05 95.65,39.75" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 95.65,39.75 69.44,60.90" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 69.44,60.90 78.21,93.42" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 78.21,93.42 50.00,75.02" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 50.00,75.02 21.79,93.42" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 21.79,93.42 30.56,60.90" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 30.56,60.90 4.35,39.75" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 4.35,39.75 37.99,38.05" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 37.99,38.05 50.00,6.58" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,6.58 62.01,38.05 95.65,39.75 69.44,60.90 78.21,93.42 50.00,75.02 21.79,93.42 30.56,60.90 4.35,39.75 37.99,38.05" fill="none" stroke="#8A5636" stroke-width=".8" stroke-linejoin="round"/></svg></span>
-            <h3>Rolling Hills &amp; East-Facing Sunrises</h3>
-            <p>The house sits at the back corner of the property, overlooking the rolling hills and the valley, and it is angled for peaceful morning sunrises to the east.</p>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
+  
 
 
   <div class="ranch-divider" aria-hidden="true"><svg class="wire" viewBox="0 0 410 100" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
@@ -1728,8 +1381,8 @@
           <span class="cat-vibe">Loves to be petted</span>
         </div>
         <div class="cat-card">
-          <button type="button" class="cat-photo" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/land-hershey-cat.jpg" data-lightbox-title="Hershey" data-lightbox-caption="Hershey (solid black) loves to be petted too." data-lightbox-group="cats" data-lightbox-idx="1" aria-label="Open photo: Hershey">
-            <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/land-hershey-cat.jpg" alt="Hershey, the black barn cat" loading="lazy" decoding="async" style="width:134.228%;height:auto;max-width:none;left:-18.121%;top:-27.740%;">
+          <button type="button" class="cat-photo" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/land-hershey-grill.jpg" data-lightbox-title="Hershey" data-lightbox-caption="Hershey (solid black) loves to be petted too." data-lightbox-group="cats" data-lightbox-idx="1" aria-label="Open photo: Hershey">
+            <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/cat-hershey-v2.jpg" alt="Hershey, the black barn cat, lounging on the covered grill in golden-hour light" loading="lazy" decoding="async" width="660" height="660" style="width:100%;height:100%;max-width:none;left:0;top:0;object-fit:cover;">
           </button>
           <strong>Hershey</strong>
           <span class="cat-coat">Black</span>
@@ -1781,81 +1434,23 @@
       </div>
 
       <div class="photo-grid">
-        
-      <figure class="photo-card" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/land-farmhouse-pasture.jpg" data-lightbox-title="The Farm House" data-lightbox-caption="Afternoon light across the pasture at Two Bar T." data-lightbox-group="land" data-lightbox-idx="0" tabindex="0" role="button" aria-label="Open photo: The Farm House">
-        <div class="photo-frame">
-          <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/land-farmhouse-pasture.jpg" alt="The Farm House" loading="lazy" decoding="async">
-          <span class="zoom-badge" aria-hidden="true">View</span>
-        </div>
-        <figcaption>
-          <strong>The Farm House</strong>
-          <span>Afternoon light across the pasture at Two Bar T.</span>
-        </figcaption>
-      </figure>
-
-      <figure class="photo-card" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/land-clyde-guineas.jpg" data-lightbox-title="Clyde & the Guinea Fowl" data-lightbox-caption="Clyde (red tabby) hanging out with the flock. Let him come to you." data-lightbox-group="land" data-lightbox-idx="1" tabindex="0" role="button" aria-label="Open photo: Clyde & the Guinea Fowl">
-        <div class="photo-frame">
-          <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/land-clyde-guineas.jpg" alt="Clyde & the Guinea Fowl" loading="lazy" decoding="async">
-          <span class="zoom-badge" aria-hidden="true">View</span>
-        </div>
-        <figcaption>
-          <strong>Clyde & the Guinea Fowl</strong>
-          <span>Clyde (red tabby) hanging out with the flock. Let him come to you.</span>
-        </figcaption>
-      </figure>
-
-      <figure class="photo-card" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/land-shadow-porch.jpg" data-lightbox-title="Shadow on the Porch" data-lightbox-caption="Shadow (black and white) loves to be petted. Just don't pick any of the barn cats up." data-lightbox-group="land" data-lightbox-idx="2" tabindex="0" role="button" aria-label="Open photo: Shadow on the Porch">
-        <div class="photo-frame">
-          <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/land-shadow-porch.jpg" alt="Shadow on the Porch" loading="lazy" decoding="async">
-          <span class="zoom-badge" aria-hidden="true">View</span>
-        </div>
-        <figcaption>
-          <strong>Shadow on the Porch</strong>
-          <span>Shadow (black and white) loves to be petted. Just don't pick any of the barn cats up.</span>
-        </figcaption>
-      </figure>
-
-      <figure class="photo-card" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/land-hershey-cat.jpg" data-lightbox-title="Hershey" data-lightbox-caption="Hershey (solid black) loves to be petted too." data-lightbox-group="land" data-lightbox-idx="3" tabindex="0" role="button" aria-label="Open photo: Hershey">
-        <div class="photo-frame">
-          <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/land-hershey-cat.jpg" alt="Hershey" loading="lazy" decoding="async">
-          <span class="zoom-badge" aria-hidden="true">View</span>
-        </div>
-        <figcaption>
-          <strong>Hershey</strong>
-          <span>Hershey (solid black) loves to be petted too.</span>
-        </figcaption>
-      </figure>
 
       <figure class="photo-card" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/land-guineas-barn.jpg" data-lightbox-title="The 9 Guinea Fowl" data-lightbox-caption="They wander the property on their own. Always leave their coop gate open." data-lightbox-group="land" data-lightbox-idx="4" tabindex="0" role="button" aria-label="Open photo: The 9 Guinea Fowl">
         <div class="photo-frame">
           <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/land-guineas-barn.jpg" alt="The 9 Guinea Fowl" loading="lazy" decoding="async">
-          <span class="zoom-badge" aria-hidden="true">View</span>
         </div>
         <figcaption>
           <strong>The 9 Guinea Fowl</strong>
-          <span>They wander the property on their own. Always leave their coop gate open.</span>
-        </figcaption>
-      </figure>
-
-      <figure class="photo-card" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/land-guineas-patio.jpg" data-lightbox-title="Porch Visitors" data-lightbox-caption="Expect a little chatter when the guineas patrol the yard." data-lightbox-group="land" data-lightbox-idx="5" tabindex="0" role="button" aria-label="Open photo: Porch Visitors">
-        <div class="photo-frame">
-          <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/land-guineas-patio.jpg" alt="Porch Visitors" loading="lazy" decoding="async">
-          <span class="zoom-badge" aria-hidden="true">View</span>
-        </div>
-        <figcaption>
-          <strong>Porch Visitors</strong>
-          <span>Expect a little chatter when the guineas patrol the yard.</span>
         </figcaption>
       </figure>
 
       <figure class="photo-card" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/land-feed-bucket.jpg" data-lightbox-title="Feed & Seed Bucket" data-lightbox-caption="Keep the lid latched tight so critters stay out." data-lightbox-group="land" data-lightbox-idx="6" tabindex="0" role="button" aria-label="Open photo: Feed & Seed Bucket">
         <div class="photo-frame">
           <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/land-feed-bucket.jpg" alt="Feed & Seed Bucket" loading="lazy" decoding="async">
-          <span class="zoom-badge" aria-hidden="true">View</span>
         </div>
         <figcaption>
-          <strong>Feed & Seed Bucket</strong>
-          <span>Keep the lid latched tight so critters stay out.</span>
+          <strong>Cat &amp; Guinea Feed</strong>
+          <span>Feed &amp; seed bucket by the barn. Keep the lid latched tight so critters stay out.</span>
         </figcaption>
       </figure>
       </div>
@@ -1879,6 +1474,160 @@
 <path d="M339 44 Q350 42 350 54 M342 43 Q354 47 347 57"/></g></svg></div></div>
 
   <section id="ennis" class="band-sand">
+  <style>
+    #ennis .local-intro { margin: 0 0 36px; }
+    #ennis .local-intro .local-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    #ennis .photo-card { border: 0; background: transparent; box-shadow: none; min-width: 0; }
+    #ennis .photo-card:hover { transform: none; box-shadow: none; }
+    #ennis .photo-card:focus-visible, #ennis .local-copy:focus-visible, #ennis .local-title a:focus-visible { outline: 3px solid var(--rust); outline-offset: 3px; }
+    #ennis .photo-frame { border-radius: var(--radius-sm); }
+    #ennis .photo-card figcaption { padding: 8px 1px 0; }
+    #ennis .local-intro .photo-frame { aspect-ratio: 4 / 5; }
+    #ennis .local-featured, #ennis .local-other { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    #ennis .local-featured { margin-bottom: 32px; }
+    #ennis .local-other-wrap { margin-bottom: 36px; }
+    #ennis .local-card { display: flex; flex-direction: column; min-width: 0; margin: 0; padding: 18px; background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius); }
+    #ennis .local-info { display: flex; flex: 1; flex-direction: column; min-width: 0; }
+    #ennis .local-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; margin-bottom: 7px; }
+    #ennis .local-category { color: var(--rust-dark); font: 700 11px/1.4 'DM Sans', sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+    #ennis .local-distance { color: var(--ink-soft); font-size: 12.5px; }
+    #ennis .local-title { font-family: 'Cinzel', 'Times New Roman', serif; font-size: 22px; line-height: 1.2; margin: 0 0 10px; overflow-wrap: break-word; }
+    #ennis .local-title a { color: var(--ink); text-decoration: none; }
+    #ennis .local-arrow { display: inline-block; margin-left: 7px; font: 400 16px/1 'DM Sans', sans-serif; color: var(--rust); vertical-align: .08em; }
+    #ennis .local-title a:hover { color: var(--rust-dark); text-decoration: underline; }
+    #ennis .local-summary { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 14px; margin-bottom: 14px; font-size: 14px; line-height: 1.45; color: var(--ink-soft); }
+    #ennis .local-summary p { margin: 0; }
+    #ennis .local-phone { color: var(--ink-soft); font-size: 13.5px; white-space: nowrap; }
+    #ennis .local-address { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--rule); }
+    #ennis .local-addr-text { min-width: 0; font-size: 13.5px; line-height: 1.4; color: var(--ink); overflow-wrap: anywhere; }
+    #ennis .local-copy { flex: 0 0 auto; min-width: 112px; min-height: 40px; padding: 8px 13px; border: 1px solid var(--sage); border-radius: 999px; background: var(--sage); color: #FBF8F3; font: 600 13px/1.2 'DM Sans', sans-serif; cursor: pointer; white-space: nowrap; }
+    #ennis .local-copy:hover { background: var(--rust-dark); border-color: var(--rust-dark); }
+    #ennis .local-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
+    #ennis .local-intro .local-photos { margin-top: 0; }
+    #ennis .local-count-1 { grid-template-columns: minmax(0, 1fr); }
+    #ennis .local-count-1 .photo-frame { aspect-ratio: 4 / 3; }
+    #ennis .local-count-5 > :first-child { grid-column: 1 / -1; }
+    #ennis .local-count-5 > :first-child .photo-frame { aspect-ratio: 4 / 3; }
+    #ennis .local-card-multi { grid-column: 1 / -1; }
+    #ennis .is-hidden { display: none !important; }
+    #ennis .local-copy-status { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    @media (max-width: 820px) {
+      #ennis .local-other { grid-template-columns: minmax(0, 1fr); }
+      #ennis .local-featured { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 460px) {
+      #ennis .local-card { padding: 14px; }
+      #ennis .local-title { font-size: 20px; }
+      #ennis .local-address { gap: 8px; }
+      #ennis .local-copy { min-width: 104px; padding: 8px 10px; }
+    }
+    @media (max-width: 350px) {
+      #ennis .local-address { flex-wrap: wrap; }
+      #ennis .local-copy { width: 100%; }
+    }
+    @media (min-width: 821px) {
+      #ennis .local-intro .local-photos { gap: 18px; }
+      #ennis .local-intro .photo-frame { aspect-ratio: 4 / 3; }
+      #ennis .local-other { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      #ennis .local-title { font-size: 21px; }
+      #ennis .local-card { padding: 20px; }
+      #ennis .local-card-multi { display: block; }
+      #ennis .local-card-multi .local-title { font-size: 28px; }
+      #ennis .local-card-multi .local-address { max-width: 560px; }
+      #ennis .local-count-5 { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+      #ennis .local-count-5 > .photo-card { grid-column: span 2; }
+      #ennis .local-count-5 > .photo-card:first-child { grid-column: span 2; }
+      #ennis .local-count-5 > .photo-card:nth-child(n+4) { grid-column: span 3; }
+      #ennis .local-count-5 > .photo-card .photo-frame,
+      #ennis .local-count-5 > :first-child .photo-frame { aspect-ratio: 1 / 1; }
+      #ennis .local-count-5 > .photo-card:nth-child(n+4) .photo-frame { aspect-ratio: 3 / 2; }
+      #ennis .local-count-1 .photo-frame { aspect-ratio: 4 / 3; }
+      #ennis .local-other .local-address { flex-wrap: wrap; }
+    }
+
+    #ennis .local-intro { container-type: inline-size; }
+    #ennis .local-heading { font-size: clamp(25px, 4vw, 32px); margin: 0 0 18px; }
+    #ennis .local-coffee-wrap { margin-bottom: 38px; }
+    #ennis .local-extra { margin-top: 12px; }
+    #ennis .local-instagram { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 8px 14px; border: 1px solid var(--rust); border-radius: 999px; color: var(--rust-dark); background: transparent; font: 600 13px/1.2 'DM Sans', sans-serif; text-decoration: none; }
+    #ennis .local-instagram:hover { background: var(--rust-dark); color: #FBF8F3; }
+    #ennis .local-intro .photo-frame { aspect-ratio: 3 / 4; }
+    #ennis .local-intro > .local-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #ennis .local-intro > .local-photos > :first-child { grid-column: 1 / -1; }
+    #ennis .local-intro > .local-photos > :first-child .photo-frame { aspect-ratio: 4 / 3; object-position: center; }
+    #ennis .local-intro > .local-photos > :first-child img { object-position: center 65%; }
+    #ennis-bristol-general-store-grill .photo-frame { aspect-ratio: 1 / 1; }
+    @media (min-width: 821px) {
+      #ennis .local-intro > .local-photos { grid-template-columns: repeat(6, minmax(0, 1fr)); align-items: start; }
+      #ennis .local-intro > .local-photos > .photo-card { grid-column: span 2; }
+      #ennis .local-intro > .local-photos > .photo-card:nth-child(n+4) { grid-column: span 3; }
+      #ennis .local-intro > .local-photos > .photo-card:first-child { grid-column: span 2; }
+      #ennis .local-intro > .local-photos .photo-card .photo-frame { aspect-ratio: 4 / 5; }
+      #ennis .local-intro > .local-photos .photo-card:nth-child(n+4) .photo-frame { aspect-ratio: 3 / 2; }
+      #ennis .local-intro > .local-photos .photo-card:first-child img { object-position: center; }
+      #ennis .local-intro > .local-photos .photo-card:nth-child(n+4) img { object-position: center 55%; }
+      #ennis .local-count-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+      #ennis .local-count-5 > .photo-card,
+      #ennis .local-count-5 > .photo-card:first-child,
+      #ennis .local-count-5 > .photo-card:nth-child(n+4) { grid-column: auto; }
+      #ennis .local-count-5 > .photo-card .photo-frame,
+      #ennis .local-count-5 > :first-child .photo-frame,
+      #ennis .local-count-5 > .photo-card:nth-child(n+4) .photo-frame { aspect-ratio: 3 / 4; }
+    }
+
+    #ennis .local-intro { margin-top: 0; }
+    @media (min-width: 821px) {
+      #ennis .local-intro > .local-photos { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+      #ennis .local-intro > .local-photos > .photo-card,
+      #ennis .local-intro > .local-photos > .photo-card:nth-child(n+4),
+      #ennis .local-intro > .local-photos > .photo-card:first-child { grid-column: auto; }
+      #ennis .local-intro > .local-photos .photo-card .photo-frame,
+      #ennis .local-intro > .local-photos .photo-card:nth-child(n+4) .photo-frame { aspect-ratio: 3 / 4; }
+      #ennis #ennis-bristol-general-store-grill .photo-frame { aspect-ratio: 1 / 1; }
+    }
+
+    @media (min-width: 821px) {
+      #ennis #ennis-the-station .local-photos .photo-card .photo-frame { aspect-ratio: 5 / 4; }
+    }
+
+    #ennis .local-count-2, #ennis .local-count-3 { align-items: stretch; }
+    #ennis .local-count-2 .photo-frame { aspect-ratio: 3 / 4; }
+    #ennis .local-count-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #ennis .local-count-3 .photo-frame { aspect-ratio: 3 / 4; }
+    #ennis .local-count-3 > :first-child { grid-column: 1 / -1; }
+    #ennis .local-count-3 > :first-child .photo-frame { aspect-ratio: 4 / 3; }
+    #ennis-brookshire-brothers .photo-frame { aspect-ratio: 850 / 638; }
+    @media (min-width: 821px) {
+      #ennis .local-count-2 .photo-frame { aspect-ratio: 1 / 1; }
+      #ennis .local-count-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+      #ennis .local-count-3 > :first-child { grid-column: auto; }
+      #ennis .local-count-3 .photo-frame,
+      #ennis .local-count-3 > :first-child .photo-frame { aspect-ratio: 3 / 4; }
+      #ennis #ennis-brookshire-brothers .local-info,
+      #ennis #ennis-heavenly-donuts .local-info { flex: none; }
+      #ennis #ennis-brookshire-brothers,
+      #ennis #ennis-heavenly-donuts { align-self: stretch; }
+      #ennis .local-count-3 { }
+    }
+
+    @media (min-width: 821px) {
+      #ennis #ennis-brookshire-brothers,
+      #ennis #ennis-bristol-general-store-grill {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 24px;
+        align-items: center;
+      }
+      #ennis #ennis-brookshire-brothers .local-info,
+      #ennis #ennis-bristol-general-store-grill .local-info { align-self: stretch; }
+      #ennis #ennis-brookshire-brothers .local-photos,
+      #ennis #ennis-bristol-general-store-grill .local-photos { margin-top: 0; }
+      #ennis #ennis-bristol-general-store-grill .photo-frame { aspect-ratio: 1 / 1; }
+      #ennis #ennis-heavenly-donuts .photo-frame { aspect-ratio: 4 / 3; }
+      #ennis #ennis-papis-vida { align-self: start; }
+    }
+  </style>
     <div class="wrap">
       <div class="section-head">
         <div class="section-kicker"><svg class="rosette" aria-hidden="true" focusable="false" width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><polygon points="50.00,54.58 50.00,6.58 62.01,38.05" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 62.01,38.05 95.65,39.75" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 95.65,39.75 69.44,60.90" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 69.44,60.90 78.21,93.42" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 78.21,93.42 50.00,75.02" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 50.00,75.02 21.79,93.42" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 21.79,93.42 30.56,60.90" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 30.56,60.90 4.35,39.75" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 4.35,39.75 37.99,38.05" fill="#D4BEA0" stroke="#D4BEA0" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,54.58 37.99,38.05 50.00,6.58" fill="#8A5636" stroke="#8A5636" stroke-width=".5" stroke-linejoin="round"/><polygon points="50.00,6.58 62.01,38.05 95.65,39.75 69.44,60.90 78.21,93.42 50.00,75.02 21.79,93.42 30.56,60.90 4.35,39.75 37.99,38.05" fill="none" stroke="#8A5636" stroke-width=".8" stroke-linejoin="round"/></svg> Exploring</div>
@@ -1886,385 +1635,478 @@
         <p>About 15 minutes from the farm, historic downtown Ennis has great morning coffee, pastries, brunch, local shops, and more than a century of railroad and Czech heritage.</p>
       </div>
 
-      <div class="photo-grid" style="margin-bottom: 36px;">
-        
-      <figure class="photo-card" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/ennis-la57-train-window.jpg" data-lightbox-title="La 57 Coffee (200 SE Main St)" data-lightbox-caption="Warm brick interior with a train view right outside the window." data-lightbox-group="ennis" data-lightbox-idx="0" tabindex="0" role="button" aria-label="Open photo: La 57 Coffee (200 SE Main St)">
-        <div class="photo-frame">
-          <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/ennis-la57-train-window.jpg" alt="La 57 Coffee (200 SE Main St)" loading="lazy" decoding="async">
-          <span class="zoom-badge" aria-hidden="true">View</span>
+      <div class="local-intro">
+        <div class="local-photos">
+          <figure class="photo-card" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/ennis-national-bank.jpg" data-lightbox-title="Ennis National Bank" data-lightbox-caption="" data-lightbox-group="ennis" data-lightbox-idx="0" tabindex="0" role="button" aria-label="Open photo: Ennis National Bank">
+          <div class="photo-frame">
+          <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/ennis-national-bank.jpg" alt="Ennis National Bank" loading="lazy" decoding="async">
+          </div>
+          </figure>
+          <figure class="photo-card" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/ennis-sweetheart-stories.jpg" data-lightbox-title="Sweetheart Stories" data-lightbox-caption="" data-lightbox-group="ennis" data-lightbox-idx="1" tabindex="0" role="button" aria-label="Open photo: Sweetheart Stories">
+          <div class="photo-frame">
+          <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/ennis-sweetheart-stories.jpg" alt="Sweetheart Stories" loading="lazy" decoding="async">
+          </div>
+          </figure>
+          <figure class="photo-card" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/ennis-main-street-shops.jpg" data-lightbox-title="Felcman's Ladies Apparel &amp; Gift Shop" data-lightbox-caption="Local boutiques and gift shops within an easy stroll." data-lightbox-group="ennis" data-lightbox-idx="2" tabindex="0" role="button" aria-label="Open photo: Felcman's Ladies Apparel &amp; Gift Shop">
+          <div class="photo-frame">
+          <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/ennis-main-street-shops.jpg" alt="Felcman's Ladies Apparel &amp; Gift Shop" loading="lazy" decoding="async">
+          </div>
+          </figure>
+          <figure class="photo-card" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/ennis-thistle-sage.jpg" data-lightbox-title="Thistle + Sage Floral" data-lightbox-caption="" data-lightbox-group="ennis" data-lightbox-idx="3" tabindex="0" role="button" aria-label="Open photo: Thistle + Sage Floral">
+          <div class="photo-frame">
+          <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/ennis-thistle-sage.jpg" alt="Thistle + Sage Floral" loading="lazy" decoding="async">
+          </div>
+          </figure>
+          <figure class="photo-card" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/ennis-downtown-street.jpg" data-lightbox-title="Downtown Main Street" data-lightbox-caption="" data-lightbox-group="ennis" data-lightbox-idx="4" tabindex="0" role="button" aria-label="Open photo: Downtown Main Street">
+          <div class="photo-frame">
+          <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/ennis-downtown-street.jpg" alt="Downtown Main Street" loading="lazy" decoding="async">
+          </div>
+          </figure>
         </div>
-        <figcaption>
-          <strong>La 57 Coffee (200 SE Main St)</strong>
-          <span>Warm brick interior with a train view right outside the window.</span>
-        </figcaption>
-      </figure>
-
-      <figure class="photo-card" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/ennis-la57-coffee-pastries.jpg" data-lightbox-title="La 57 Coffee & Pastries" data-lightbox-caption="Latte and fresh flaky pastries at La 57." data-lightbox-group="ennis" data-lightbox-idx="1" tabindex="0" role="button" aria-label="Open photo: La 57 Coffee & Pastries">
-        <div class="photo-frame">
-          <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/ennis-la57-coffee-pastries.jpg" alt="La 57 Coffee & Pastries" loading="lazy" decoding="async">
-          <span class="zoom-badge" aria-hidden="true">View</span>
-        </div>
-        <figcaption>
-          <strong>La 57 Coffee & Pastries</strong>
-          <span>Latte and fresh flaky pastries at La 57.</span>
-        </figcaption>
-      </figure>
-
-      <figure class="photo-card" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/ennis-la57-pastry-stand.jpg" data-lightbox-title="La 57 Pastry Stand" data-lightbox-caption="Morning croissants and fruit danishes." data-lightbox-group="ennis" data-lightbox-idx="2" tabindex="0" role="button" aria-label="Open photo: La 57 Pastry Stand">
-        <div class="photo-frame">
-          <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/ennis-la57-pastry-stand.jpg" alt="La 57 Pastry Stand" loading="lazy" decoding="async">
-          <span class="zoom-badge" aria-hidden="true">View</span>
-        </div>
-        <figcaption>
-          <strong>La 57 Pastry Stand</strong>
-          <span>Morning croissants and fruit danishes.</span>
-        </figcaption>
-      </figure>
-
-      <figure class="photo-card" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/ennis-la57-patio.jpg" data-lightbox-title="La 57 Patio" data-lightbox-caption="Sunny sidewalk seating in downtown Ennis." data-lightbox-group="ennis" data-lightbox-idx="3" tabindex="0" role="button" aria-label="Open photo: La 57 Patio">
-        <div class="photo-frame">
-          <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/ennis-la57-patio.jpg" alt="La 57 Patio" loading="lazy" decoding="async">
-          <span class="zoom-badge" aria-hidden="true">View</span>
-        </div>
-        <figcaption>
-          <strong>La 57 Patio</strong>
-          <span>Sunny sidewalk seating in downtown Ennis.</span>
-        </figcaption>
-      </figure>
-
-      <figure class="photo-card" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/ennis-coffee-lounge.jpg" data-lightbox-title="Downtown Coffee Lounge" data-lightbox-caption="Cozy leather sofa nook for a slow morning in town." data-lightbox-group="ennis" data-lightbox-idx="4" tabindex="0" role="button" aria-label="Open photo: Downtown Coffee Lounge">
-        <div class="photo-frame">
-          <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/ennis-coffee-lounge.jpg" alt="Downtown Coffee Lounge" loading="lazy" decoding="async">
-          <span class="zoom-badge" aria-hidden="true">View</span>
-        </div>
-        <figcaption>
-          <strong>Downtown Coffee Lounge</strong>
-          <span>Cozy leather sofa nook for a slow morning in town.</span>
-        </figcaption>
-      </figure>
-
-      <figure class="photo-card" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/ennis-fern-in-the-wild.jpg" data-lightbox-title="Fern in the Wild (211 W Knox St)" data-lightbox-caption="Local brunch, coffee, and retail shop downtown." data-lightbox-group="ennis" data-lightbox-idx="5" tabindex="0" role="button" aria-label="Open photo: Fern in the Wild (211 W Knox St)">
-        <div class="photo-frame">
-          <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/ennis-fern-in-the-wild.jpg" alt="Fern in the Wild (211 W Knox St)" loading="lazy" decoding="async">
-          <span class="zoom-badge" aria-hidden="true">View</span>
-        </div>
-        <figcaption>
-          <strong>Fern in the Wild (211 W Knox St)</strong>
-          <span>Local brunch, coffee, and retail shop downtown.</span>
-        </figcaption>
-      </figure>
-
-      <figure class="photo-card" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/ennis-sausage-mill.jpg" data-lightbox-title="The Sausage Mill" data-lightbox-caption="Classic Ennis storefront." data-lightbox-group="ennis" data-lightbox-idx="6" tabindex="0" role="button" aria-label="Open photo: The Sausage Mill">
-        <div class="photo-frame">
-          <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/ennis-sausage-mill.jpg" alt="The Sausage Mill" loading="lazy" decoding="async">
-          <span class="zoom-badge" aria-hidden="true">View</span>
-        </div>
-        <figcaption>
-          <strong>The Sausage Mill</strong>
-          <span>Classic Ennis storefront.</span>
-        </figcaption>
-      </figure>
-
-      <figure class="photo-card" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/ennis-historic-downtown.jpg" data-lightbox-title="Historic Downtown Ennis" data-lightbox-caption="Red-brick railroad-era architecture around Main Street." data-lightbox-group="ennis" data-lightbox-idx="7" tabindex="0" role="button" aria-label="Open photo: Historic Downtown Ennis">
-        <div class="photo-frame">
-          <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/ennis-historic-downtown.jpg" alt="Historic Downtown Ennis" loading="lazy" decoding="async">
-          <span class="zoom-badge" aria-hidden="true">View</span>
-        </div>
-        <figcaption>
-          <strong>Historic Downtown Ennis</strong>
-          <span>Red-brick railroad-era architecture around Main Street.</span>
-        </figcaption>
-      </figure>
-
-      <figure class="photo-card" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/ennis-main-street-shops.jpg" data-lightbox-title="Main Street Shops" data-lightbox-caption="Local boutiques and gift shops within an easy stroll." data-lightbox-group="ennis" data-lightbox-idx="8" tabindex="0" role="button" aria-label="Open photo: Main Street Shops">
-        <div class="photo-frame">
-          <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/ennis-main-street-shops.jpg" alt="Main Street Shops" loading="lazy" decoding="async">
-          <span class="zoom-badge" aria-hidden="true">View</span>
-        </div>
-        <figcaption>
-          <strong>Main Street Shops</strong>
-          <span>Local boutiques and gift shops within an easy stroll.</span>
-        </figcaption>
-      </figure>
       </div>
 
-      <h3 style="font-size: 32px; margin-bottom: 14px;">Local Guide Directory</h3>
+      <div class="filter-bar" role="tablist" aria-label="Filter local places">
+        <button class="filter-btn active" data-filter-target="guide-list" data-filter="all">All Places (24)</button>
+        <button class="filter-btn" data-filter-target="guide-list" data-filter="dining">Coffee &amp; Dining (9)</button>
+        <button class="filter-btn" data-filter-target="guide-list" data-filter="shopping">Shopping / Boutiques (1)</button>
+        <button class="filter-btn" data-filter-target="guide-list" data-filter="basics">Groceries &amp; Gas (6)</button>
+        <button class="filter-btn" data-filter-target="guide-list" data-filter="farm">Farm, Feed &amp; Hardware (5)</button>
+        <button class="filter-btn" data-filter-target="guide-list" data-filter="medical">Medical &amp; Vet (3)</button>
+      </div>
 
+      <div id="guide-list">
+      <div class="local-coffee-wrap">
+      <h3 class="local-heading">Coffee Shops</h3>
+      <div class="local-featured">
+        <article class="local-card local-card-multi" id="ennis-the-57" data-cat="dining">
+          <div class="local-info">
+            <div class="local-top"><span class="local-category">Coffee</span><span class="local-distance">~12 mi · 15 min</span></div>
+            <h3 class="local-title"><a href="https://www.google.com/maps/search/?api=1&amp;query=The+57%2C+200+SE+Main+St%2C+Ennis%2C+TX+75119&amp;query_place_id=ChIJxQOzSmbbToYR9zHit5fyYOE" target="_blank" rel="noopener noreferrer" aria-label="The 57 on Google Maps">The 57<span class="local-arrow" aria-hidden="true">↗</span></a></h3>
+            <div class="local-summary"><p>Downtown coffee &amp; pastries</p><a class="local-phone" href="tel:9723510411">972-351-0411</a></div>
+            <div class="local-address">
+              <span class="local-addr-text">200 SE Main St, Ennis, TX 75119</span>
+              <button type="button" class="local-copy" data-copy-address="200 SE Main St, Ennis, TX 75119" aria-label="Copy address for The 57">Copy address</button>
+            </div>
+
+          </div>
+          <div class="local-photos local-count-5">
+          <figure class="photo-card" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/ennis-the57-coffee-pastries.jpg" data-lightbox-title="The 57 Coffee & Pastries" data-lightbox-caption="Latte and fresh flaky pastries at The 57." data-lightbox-group="ennis" data-lightbox-idx="5" tabindex="0" role="button" aria-label="Open photo: The 57 Coffee & Pastries">
+          <div class="photo-frame">
+          <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/ennis-the57-coffee-pastries.jpg" alt="The 57 Coffee & Pastries" loading="lazy" decoding="async">
+          </div>
+          </figure>
+          <figure class="photo-card" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/ennis-the57-pastry-stand.jpg" data-lightbox-title="The 57 Pastry Stand" data-lightbox-caption="Morning croissants and fruit danishes." data-lightbox-group="ennis" data-lightbox-idx="6" tabindex="0" role="button" aria-label="Open photo: The 57 Pastry Stand">
+          <div class="photo-frame">
+          <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/ennis-the57-pastry-stand.jpg" alt="The 57 Pastry Stand" loading="lazy" decoding="async">
+          </div>
+          </figure>
+          <figure class="photo-card" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/ennis-coffee-lounge.jpg" data-lightbox-title="The 57 Lounge" data-lightbox-caption="Cozy leather sofa nook for a slow morning in town." data-lightbox-group="ennis" data-lightbox-idx="7" tabindex="0" role="button" aria-label="Open photo: The 57 Lounge">
+          <div class="photo-frame">
+          <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/ennis-coffee-lounge.jpg" alt="The 57 Lounge" loading="lazy" decoding="async">
+          </div>
+          </figure>
+          <figure class="photo-card" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/ennis-the57-blue-chairs.jpg" data-lightbox-title="The 57 Seating Nook" data-lightbox-caption="" data-lightbox-group="ennis" data-lightbox-idx="8" tabindex="0" role="button" aria-label="Open photo: The 57 Seating Nook">
+          <div class="photo-frame">
+          <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/ennis-the57-blue-chairs.jpg" alt="The 57 Seating Nook" loading="lazy" decoding="async">
+          </div>
+          </figure>
+          <figure class="photo-card" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/ennis-the57-pastry-case.jpg" data-lightbox-title="The 57 Pastry Case" data-lightbox-caption="" data-lightbox-group="ennis" data-lightbox-idx="9" tabindex="0" role="button" aria-label="Open photo: The 57 Pastry Case">
+          <div class="photo-frame">
+          <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/ennis-the57-pastry-case.jpg" alt="The 57 Pastry Case" loading="lazy" decoding="async">
+          </div>
+          </figure>
+          </div>
+        </article>
+        <article class="local-card local-card-multi" id="ennis-the-station" data-cat="dining">
+          <div class="local-info">
+            <div class="local-top"><span class="local-category">Coffee &amp; Drinks</span><span class="local-distance"></span></div>
+            <h3 class="local-title"><a href="https://www.google.com/maps/search/?api=1&amp;query=The+Station%2C+205+N+Dallas+St%2C+Ennis%2C+TX+75119" target="_blank" rel="noopener noreferrer" aria-label="The Station on Google Maps">The Station<span class="local-arrow" aria-hidden="true">↗</span></a></h3>
+            <div class="local-summary"><p>Specialty drinks in downtown Ennis</p></div>
+            <div class="local-address">
+              <span class="local-addr-text">205 N Dallas St, Ennis, TX 75119</span>
+              <button type="button" class="local-copy" data-copy-address="205 N Dallas St, Ennis, TX 75119" aria-label="Copy address for The Station">Copy address</button>
+            </div>
+
+          </div>
+          <div class="local-photos local-count-2">
+          <figure class="photo-card" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/ennis-the-station.jpg" data-lightbox-title="The Station" data-lightbox-caption="" data-lightbox-group="ennis" data-lightbox-idx="10" tabindex="0" role="button" aria-label="Open photo: The Station">
+          <div class="photo-frame">
+          <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/ennis-the-station.jpg" alt="The Station" loading="lazy" decoding="async">
+          </div>
+          </figure>
+          <figure class="photo-card" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/ennis-the-station-interior.jpg" data-lightbox-title="The Station" data-lightbox-caption="" data-lightbox-group="ennis" data-lightbox-idx="11" tabindex="0" role="button" aria-label="Open photo: The Station interior">
+          <div class="photo-frame">
+          <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/ennis-the-station-interior.jpg" alt="The Station interior" loading="lazy" decoding="async">
+          </div>
+          </figure>
+          </div>
+        </article>
+        <article class="local-card" id="ennis-feef-bean" data-cat="dining">
+          <div class="local-info">
+            <div class="local-top"><span class="local-category">Coffee</span><span class="local-distance">~12 mi · 15 min</span></div>
+            <h3 class="local-title"><a href="https://www.google.com/maps/search/?api=1&amp;query=Feef+%26+Bean%2C+105+NW+Main+St%2C+Ennis%2C+TX+75119&amp;query_place_id=ChIJubqGDwDbToYRt24whsQQhKU" target="_blank" rel="noopener noreferrer" aria-label="Feef &amp; Bean on Google Maps">Feef &amp; Bean<span class="local-arrow" aria-hidden="true">↗</span></a></h3>
+            <div class="local-summary"><p>Downtown coffee</p></div>
+            <div class="local-address">
+              <span class="local-addr-text">105 NW Main St, Ennis, TX 75119</span>
+              <button type="button" class="local-copy" data-copy-address="105 NW Main St, Ennis, TX 75119" aria-label="Copy address for Feef &amp; Bean">Copy address</button>
+            </div>
+
+          </div>
+        </article>
+        <article class="local-card" id="ennis-sunshine-brews" data-cat="dining">
+          <div class="local-info">
+            <div class="local-top"><span class="local-category">Coffee</span><span class="local-distance">~12 mi · 15 min</span></div>
+            <h3 class="local-title"><a href="https://www.google.com/maps/search/?api=1&amp;query=Sunshine+Brews%2C+108+S+McKinney+St%2C+Ennis%2C+TX+75119&amp;query_place_id=ChIJa8EDDibbToYRZhOosEb0KN8" target="_blank" rel="noopener noreferrer" aria-label="Sunshine Brews on Google Maps">Sunshine Brews<span class="local-arrow" aria-hidden="true">↗</span></a></h3>
+            <div class="local-summary"><p>Local coffee</p><a class="local-phone" href="tel:9729037887">972-903-7887</a></div>
+            <div class="local-address">
+              <span class="local-addr-text">108 S McKinney St, Ennis, TX 75119</span>
+              <button type="button" class="local-copy" data-copy-address="108 S McKinney St, Ennis, TX 75119" aria-label="Copy address for Sunshine Brews">Copy address</button>
+            </div>
+
+          </div>
+        </article>
+      </div>
+      </div>
+      <div class="local-other-wrap">
+      <h3 class="local-heading">Restaurants &amp; Bakeries</h3>
+      <div class="local-featured local-photo-others">
+        <article class="local-card local-card-single" id="ennis-bristol-general-store-grill" data-cat="dining">
+          <div class="local-info">
+            <div class="local-top"><span class="local-category">Closest to Us</span><span class="local-distance">~2 mi · 4 min</span></div>
+            <h3 class="local-title"><a href="https://www.google.com/maps/search/?api=1&amp;query=Bristol+General+Store+%26+Grill%2C+5710+FM+660%2C+Ennis%2C+TX+75119&amp;query_place_id=ChIJNbnQga7IToYRJOxhQRH8WQI" target="_blank" rel="noopener noreferrer" aria-label="Bristol General Store &amp; Grill on Google Maps">Bristol General Store &amp; Grill<span class="local-arrow" aria-hidden="true">↗</span></a></h3>
+            <div class="local-summary"><p>Sushi, burgers, Asian food, and basics</p><a class="local-phone" href="tel:9726662400">972-666-2400</a></div>
+            <div class="local-address">
+              <span class="local-addr-text">5710 FM 660, Ennis, TX 75119</span>
+              <button type="button" class="local-copy" data-copy-address="5710 FM 660, Ennis, TX 75119" aria-label="Copy address for Bristol General Store &amp; Grill">Copy address</button>
+            </div>
+<div class="local-extra"><a class="local-instagram" href="https://www.instagram.com/reel/DPMdtwijfg2/?hvrq=bHA0ODVyejQ2cXU=" target="_blank" rel="noopener noreferrer">Watch on Instagram <span aria-hidden="true">↗</span></a></div>
+          </div>
+          <div class="local-photos local-count-1">
+          <figure class="photo-card" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/ennis-bristol-general-store.jpg" data-lightbox-title="Bristol General Store &amp; Grill" data-lightbox-caption="" data-lightbox-group="ennis" data-lightbox-idx="12" tabindex="0" role="button" aria-label="Open photo: Bristol General Store &amp; Grill">
+          <div class="photo-frame">
+          <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/ennis-bristol-general-store.jpg" alt="Bristol General Store &amp; Grill" loading="lazy" decoding="async">
+          </div>
+          </figure>
+          </div>
+        </article>
+        <article class="local-card local-card-multi" id="ennis-fern-in-the-wild" data-cat="dining">
+          <div class="local-info">
+            <div class="local-top"><span class="local-category">Brunch</span><span class="local-distance">~12 mi · 15 min</span></div>
+            <h3 class="local-title"><a href="https://www.google.com/maps/search/?api=1&amp;query=Fern+in+the+Wild%2C+211+W+Knox+St%2C+Ennis%2C+TX+75119&amp;query_place_id=ChIJ3bFuw-vbToYR0JvtXmP7uJY" target="_blank" rel="noopener noreferrer" aria-label="Fern in the Wild on Google Maps">Fern in the Wild<span class="local-arrow" aria-hidden="true">↗</span></a></h3>
+            <div class="local-summary"><p>Restaurant, retail &amp; coffee</p><a class="local-phone" href="tel:9728786868">972-878-6868</a></div>
+            <div class="local-address">
+              <span class="local-addr-text">211 W Knox St, Ennis, TX 75119</span>
+              <button type="button" class="local-copy" data-copy-address="211 W Knox St, Ennis, TX 75119" aria-label="Copy address for Fern in the Wild">Copy address</button>
+            </div>
+
+          </div>
+          <div class="local-photos local-count-3">
+          <figure class="photo-card" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/ennis-fern-in-the-wild-exterior.jpg" data-lightbox-title="Fern in the Wild exterior" data-lightbox-caption="" data-lightbox-group="ennis" data-lightbox-idx="13" tabindex="0" role="button" aria-label="Open photo: Fern in the Wild exterior">
+          <div class="photo-frame">
+          <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/ennis-fern-in-the-wild-exterior.jpg" alt="Fern in the Wild exterior" loading="lazy" decoding="async">
+          </div>
+          </figure>
+          <figure class="photo-card" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/ennis-fern-in-the-wild.jpg" data-lightbox-title="Fern in the Wild (211 W Knox St)" data-lightbox-caption="Local brunch, coffee, and retail shop downtown." data-lightbox-group="ennis" data-lightbox-idx="14" tabindex="0" role="button" aria-label="Open photo: Fern in the Wild (211 W Knox St)">
+          <div class="photo-frame">
+          <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/ennis-fern-in-the-wild.jpg" alt="Fern in the Wild (211 W Knox St)" loading="lazy" decoding="async">
+          </div>
+          </figure>
+          <figure class="photo-card" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/ennis-fern-in-the-wild-interior.jpg" data-lightbox-title="Fern in the Wild dining room" data-lightbox-caption="" data-lightbox-group="ennis" data-lightbox-idx="15" tabindex="0" role="button" aria-label="Open photo: Fern in the Wild dining room">
+          <div class="photo-frame">
+          <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/ennis-fern-in-the-wild-interior.jpg" alt="Fern in the Wild dining room" loading="lazy" decoding="async">
+          </div>
+          </figure>
+          </div>
+        </article>
+        <article class="local-card local-card-multi" id="ennis-ashleighs-downtown-kitchen-bar" data-cat="dining">
+          <div class="local-info">
+            <div class="local-top"><span class="local-category">Pizza</span><span class="local-distance">~12 mi · 15 min</span></div>
+            <h3 class="local-title"><a href="https://www.google.com/maps/search/?api=1&amp;query=Ashleigh%27s+Downtown+Kitchen+%2B+Bar%2C+119+S+Dallas+St%2C+Ennis%2C+TX+75119&amp;query_place_id=ChIJZQuHFADbToYRuUk6sWH9dqg" target="_blank" rel="noopener noreferrer" aria-label="Ashleigh&#x27;s Downtown Kitchen + Bar on Google Maps">Ashleigh&#x27;s Downtown Kitchen + Bar<span class="local-arrow" aria-hidden="true">↗</span></a></h3>
+            <div class="local-summary"><p>Downtown pizza</p><a class="local-phone" href="tel:4698811040">469-881-1040</a></div>
+            <div class="local-address">
+              <span class="local-addr-text">119 S Dallas St, Ennis, TX 75119</span>
+              <button type="button" class="local-copy" data-copy-address="119 S Dallas St, Ennis, TX 75119" aria-label="Copy address for Ashleigh&#x27;s Downtown Kitchen + Bar">Copy address</button>
+            </div>
+
+          </div>
+          <div class="local-photos local-count-2">
+          <figure class="photo-card" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/ennis-ashleighs-corner.jpg" data-lightbox-title="Ashleigh&#x27;s Downtown Kitchen + Bar storefront at 119 S Dallas St" data-lightbox-caption="" data-lightbox-group="ennis" data-lightbox-idx="16" tabindex="0" role="button" aria-label="Open photo: Ashleigh&#x27;s Downtown Kitchen + Bar storefront at 119 S Dallas St">
+          <div class="photo-frame">
+          <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/ennis-ashleighs-corner.jpg" alt="Ashleigh&#x27;s Downtown Kitchen + Bar storefront at 119 S Dallas St" loading="lazy" decoding="async">
+          </div>
+          </figure>
+          <figure class="photo-card" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/ennis-ashleighs-patio-tables.jpg" data-lightbox-title="Ashleigh&#x27;s Downtown Kitchen + Bar patio" data-lightbox-caption="" data-lightbox-group="ennis" data-lightbox-idx="17" tabindex="0" role="button" aria-label="Open photo: Ashleigh&#x27;s Downtown Kitchen + Bar patio">
+          <div class="photo-frame">
+          <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/ennis-ashleighs-patio-tables.jpg" alt="Ashleigh&#x27;s Downtown Kitchen + Bar patio" loading="lazy" decoding="async">
+          </div>
+          </figure>
+          </div>
+        </article>
+        <article class="local-card local-card-single" id="ennis-heavenly-donuts" data-cat="dining">
+          <div class="local-info">
+            <div class="local-top"><span class="local-category">Bakery</span><span class="local-distance"></span></div>
+            <h3 class="local-title"><a href="https://www.google.com/maps/search/?api=1&amp;query=Heavenly+Donuts%2C+117+W+Ennis+Ave%2C+Ennis%2C+TX+75119&amp;query_place_id=ChIJ6RIX7QTbToYRG-DCGxRRVA0" target="_blank" rel="noopener noreferrer" aria-label="Heavenly Donuts on Google Maps">Heavenly Donuts<span class="local-arrow" aria-hidden="true">↗</span></a></h3>
+            <div class="local-summary"><p>Donuts, sausage rolls, and cookies</p><a class="local-phone" href="tel:9728756137">972-875-6137</a></div>
+            <div class="local-address">
+              <span class="local-addr-text">117 W Ennis Ave, Ennis, TX 75119</span>
+              <button type="button" class="local-copy" data-copy-address="117 W Ennis Ave, Ennis, TX 75119" aria-label="Copy address for Heavenly Donuts">Copy address</button>
+            </div>
+
+          </div>
+          <div class="local-photos local-count-1">
+          <figure class="photo-card" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/ennis-sausage-mill.jpg" data-lightbox-title="Heavenly Donuts" data-lightbox-caption="Classic Ennis storefront." data-lightbox-group="ennis" data-lightbox-idx="18" tabindex="0" role="button" aria-label="Open photo: Heavenly Donuts">
+          <div class="photo-frame">
+          <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/ennis-sausage-mill.jpg" alt="Heavenly Donuts" loading="lazy" decoding="async">
+          </div>
+          </figure>
+          </div>
+        </article>
+        <article class="local-card" id="ennis-papis-vida" data-cat="dining">
+          <div class="local-info">
+            <div class="local-top"><span class="local-category">Mexican</span><span class="local-distance">~13 mi · 20 min</span></div>
+            <h3 class="local-title"><a href="https://www.google.com/maps/search/?api=1&amp;query=Papi%27s+Vida%2C+1303+W+Ennis+Ave%2C+Ennis%2C+TX+75119&amp;query_place_id=ChIJwxsM0xDbToYRj-Vs103D7VU" target="_blank" rel="noopener noreferrer" aria-label="Papi&#x27;s Vida on Google Maps">Papi&#x27;s Vida<span class="local-arrow" aria-hidden="true">↗</span></a></h3>
+            <div class="local-summary"><p>Mexican dining</p><a class="local-phone" href="tel:4694560431">469-456-0431</a></div>
+            <div class="local-address">
+              <span class="local-addr-text">1303 W Ennis Ave, Ennis, TX 75119</span>
+              <button type="button" class="local-copy" data-copy-address="1303 W Ennis Ave, Ennis, TX 75119" aria-label="Copy address for Papi&#x27;s Vida">Copy address</button>
+            </div>
+
+          </div>
+        </article>
+      </div>
+      </div>
+      <div class="local-other-wrap">
+      <h3 class="local-heading">Shopping / Boutiques</h3>
+      <div class="local-featured local-photo-others">
+        <article class="local-card local-card-multi" id="ennis-felcmans" data-cat="shopping">
+          <div class="local-info">
+            <div class="local-top"><span class="local-category">Boutique</span><span class="local-distance"></span></div>
+            <h3 class="local-title"><a href="https://www.google.com/maps/search/?api=1&amp;query=Felcman%27s+Ladies+Apparel+%26+Gift+Shop%2C+111+W+Knox+St%2C+Ennis%2C+TX+75119&amp;query_place_id=ChIJWSs-wwTbToYRoZFf7UEKZSA" target="_blank" rel="noopener noreferrer" aria-label="Felcman&#x27;s Ladies Apparel &amp; Gift Shop on Google Maps">Felcman&#x27;s Ladies Apparel &amp; Gift Shop<span class="local-arrow" aria-hidden="true">↗</span></a></h3>
+            <div class="local-summary"><p>Ladies' apparel, gifts &amp; home decor</p><a class="local-phone" href="tel:9728757341">972-875-7341</a></div>
+            <div class="local-address">
+              <span class="local-addr-text">111 W Knox St, Ennis, TX 75119</span>
+              <button type="button" class="local-copy" data-copy-address="111 W Knox St, Ennis, TX 75119" aria-label="Copy address for Felcman&#x27;s Ladies Apparel &amp; Gift Shop">Copy address</button>
+            </div>
+
+          </div>
+          <div class="local-photos local-count-3">
+          <figure class="photo-card" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/ennis-felcmans-exterior.jpg" data-lightbox-title="Felcman&#x27;s Ladies Apparel &amp; Gift Shop storefront at 111 W Knox St" data-lightbox-caption="" data-lightbox-group="ennis" data-lightbox-idx="19" tabindex="0" role="button" aria-label="Open photo: Felcman&#x27;s Ladies Apparel &amp; Gift Shop storefront at 111 W Knox St">
+          <div class="photo-frame">
+          <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/ennis-felcmans-exterior.jpg" alt="Felcman&#x27;s Ladies Apparel &amp; Gift Shop storefront at 111 W Knox St" loading="lazy" decoding="async">
+          </div>
+          </figure>
+          <figure class="photo-card" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/ennis-felcmans-interior-clothing.jpg" data-lightbox-title="Felcman&#x27;s interior with clothing racks and holiday gift tables" data-lightbox-caption="" data-lightbox-group="ennis" data-lightbox-idx="20" tabindex="0" role="button" aria-label="Open photo: Felcman&#x27;s interior with clothing racks and holiday gift tables">
+          <div class="photo-frame">
+          <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/ennis-felcmans-interior-clothing.jpg" alt="Felcman&#x27;s interior with clothing racks and holiday gift tables" loading="lazy" decoding="async">
+          </div>
+          </figure>
+          <figure class="photo-card" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/ennis-felcmans-interior-windows.jpg" data-lightbox-title="Felcman&#x27;s interior looking toward the front windows" data-lightbox-caption="" data-lightbox-group="ennis" data-lightbox-idx="21" tabindex="0" role="button" aria-label="Open photo: Felcman&#x27;s interior looking toward the front windows">
+          <div class="photo-frame">
+          <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/ennis-felcmans-interior-windows.jpg" alt="Felcman&#x27;s interior looking toward the front windows" loading="lazy" decoding="async">
+          </div>
+          </figure>
+          </div>
+        </article>
+      </div>
+      </div>
+      <div class="local-other-wrap">
+<h3 class="local-heading">Groceries &amp; Essentials</h3>
+<div class="local-other">
+        <article class="local-card local-card-single" id="ennis-brookshire-brothers" data-cat="basics">
+          <div class="local-info">
+            <div class="local-top"><span class="local-category">Groceries</span><span class="local-distance"></span></div>
+            <h3 class="local-title"><a href="https://www.google.com/maps/search/?api=1&amp;query=Brookshire+Brothers%2C+610+S+Central+St%2C+Ferris%2C+TX+75125&amp;query_place_id=ChIJK2qoLU3HToYR-dt1UgZe7cE" target="_blank" rel="noopener noreferrer" aria-label="Brookshire Brothers on Google Maps">Brookshire Brothers<span class="local-arrow" aria-hidden="true">↗</span></a></h3>
+            <div class="local-summary"><p>Full grocery store in Ferris</p><a class="local-phone" href="tel:9725448733">972-544-8733</a></div>
+            <div class="local-address">
+              <span class="local-addr-text">610 S Central St, Ferris, TX 75125</span>
+              <button type="button" class="local-copy" data-copy-address="610 S Central St, Ferris, TX 75125" aria-label="Copy address for Brookshire Brothers">Copy address</button>
+            </div>
+
+          </div>
+          <div class="local-photos local-count-1">
+          <figure class="photo-card" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/ennis-brookshire-ferris.jpg" data-lightbox-title="Brookshire Brothers in Ferris, TX" data-lightbox-caption="" data-lightbox-group="ennis" data-lightbox-idx="22" tabindex="0" role="button" aria-label="Open photo: Brookshire Brothers in Ferris, TX">
+          <div class="photo-frame">
+          <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/main/ennis-brookshire-ferris.jpg" alt="Brookshire Brothers in Ferris, TX" loading="lazy" decoding="async">
+          </div>
+          </figure>
+          </div>
+        </article>
+        <article class="local-card" id="ennis-h-e-b" data-cat="basics">
+          <div class="local-info">
+            <div class="local-top"><span class="local-category">Groceries</span><span class="local-distance">~13 mi · 20 min</span></div>
+            <h3 class="local-title"><a href="https://www.google.com/maps/search/?api=1&amp;query=H-E-B%2C+101+S+Clay+St%2C+Ennis%2C+TX+75119&amp;query_place_id=ChIJN2a6MA_bToYRhJrhXFmEL4A" target="_blank" rel="noopener noreferrer" aria-label="H-E-B on Google Maps">H-E-B<span class="local-arrow" aria-hidden="true">↗</span></a></h3>
+            <div class="local-summary"><p>Full grocery store</p><a class="local-phone" href="tel:9728757720">972-875-7720</a></div>
+            <div class="local-address">
+              <span class="local-addr-text">101 S Clay St, Ennis, TX 75119</span>
+              <button type="button" class="local-copy" data-copy-address="101 S Clay St, Ennis, TX 75119" aria-label="Copy address for H-E-B">Copy address</button>
+            </div>
+
+          </div>
+        </article>
+        <article class="local-card" id="ennis-walmart-supercenter" data-cat="basics">
+          <div class="local-info">
+            <div class="local-top"><span class="local-category">Groceries</span><span class="local-distance">~11 mi · 15 min</span></div>
+            <h3 class="local-title"><a href="https://www.google.com/maps/search/?api=1&amp;query=Walmart+Supercenter%2C+700+E+Ennis+Ave%2C+Ennis%2C+TX+75119&amp;query_place_id=ChIJSxCVfOLaToYRGeRNwp7Ynqk" target="_blank" rel="noopener noreferrer" aria-label="Walmart Supercenter on Google Maps">Walmart Supercenter<span class="local-arrow" aria-hidden="true">↗</span></a></h3>
+            <div class="local-summary"><p>Groceries &amp; supplies</p><a class="local-phone" href="tel:9728759671">972-875-9671</a></div>
+            <div class="local-address">
+              <span class="local-addr-text">700 E Ennis Ave, Ennis, TX 75119</span>
+              <button type="button" class="local-copy" data-copy-address="700 E Ennis Ave, Ennis, TX 75119" aria-label="Copy address for Walmart Supercenter">Copy address</button>
+            </div>
+
+          </div>
+        </article>
+        <article class="local-card" id="ennis-walgreens" data-cat="basics">
+          <div class="local-info">
+            <div class="local-top"><span class="local-category">Pharmacy</span><span class="local-distance">~12 mi · 15 min</span></div>
+            <h3 class="local-title"><a href="https://www.google.com/maps/search/?api=1&amp;query=Walgreens%2C+606+W+Ennis+Ave%2C+Ennis%2C+TX+75119&amp;query_place_id=ChIJa74ncA_bToYRUBEe1u5Arys" target="_blank" rel="noopener noreferrer" aria-label="Walgreens on Google Maps">Walgreens<span class="local-arrow" aria-hidden="true">↗</span></a></h3>
+            <div class="local-summary"><p>Pharmacy &amp; essentials</p><a class="local-phone" href="tel:9728755996">972-875-5996</a></div>
+            <div class="local-address">
+              <span class="local-addr-text">606 W Ennis Ave, Ennis, TX 75119</span>
+              <button type="button" class="local-copy" data-copy-address="606 W Ennis Ave, Ennis, TX 75119" aria-label="Copy address for Walgreens">Copy address</button>
+            </div>
+
+          </div>
+        </article>
+        <article class="local-card" id="ennis-buc-ees" data-cat="basics">
+          <div class="local-info">
+            <div class="local-top"><span class="local-category">Gas, Food</span><span class="local-distance">~12 mi · 15 min</span></div>
+            <h3 class="local-title"><a href="https://www.google.com/maps/search/?api=1&amp;query=Buc-ee%27s%2C+1402+I-45%2C+Ennis%2C+TX+75119&amp;query_place_id=ChIJnUtK0W_bToYRiWIjopof1Dg" target="_blank" rel="noopener noreferrer" aria-label="Buc-ee&#x27;s on Google Maps">Buc-ee&#x27;s<span class="local-arrow" aria-hidden="true">↗</span></a></h3>
+            <div class="local-summary"><p>Open 24 hrs</p><a class="local-phone" href="tel:24">24 hrs</a></div>
+            <div class="local-address">
+              <span class="local-addr-text">1402 I-45, Ennis, TX 75119</span>
+              <button type="button" class="local-copy" data-copy-address="1402 I-45, Ennis, TX 75119" aria-label="Copy address for Buc-ee&#x27;s">Copy address</button>
+            </div>
+
+          </div>
+        </article>
+        <article class="local-card" id="ennis-quiktrip-qt" data-cat="basics">
+          <div class="local-info">
+            <div class="local-top"><span class="local-category">Gas</span><span class="local-distance">~11 mi · 15 min</span></div>
+            <h3 class="local-title"><a href="https://www.google.com/maps/search/?api=1&amp;query=QuikTrip+%28QT%29%2C+100+I-45%2C+Ennis%2C+TX+75119&amp;query_place_id=ChIJJf9wKAPbToYRL9kTxCu4CTY" target="_blank" rel="noopener noreferrer" aria-label="QuikTrip (QT) on Google Maps">QuikTrip (QT)<span class="local-arrow" aria-hidden="true">↗</span></a></h3>
+            <div class="local-summary"><p>Fuel &amp; snacks</p><a class="local-phone" href="tel:9728751206">972-875-1206</a></div>
+            <div class="local-address">
+              <span class="local-addr-text">100 I-45, Ennis, TX 75119</span>
+              <button type="button" class="local-copy" data-copy-address="100 I-45, Ennis, TX 75119" aria-label="Copy address for QuikTrip (QT)">Copy address</button>
+            </div>
+
+          </div>
+        </article>
+</div>
+</div>
+<div class="local-other-wrap">
+<h3 class="local-heading">Farm, Feed &amp; Hardware</h3>
+<div class="local-other">
+        <article class="local-card" id="ennis-ennis-main-street-hardware" data-cat="farm">
+          <div class="local-info">
+            <div class="local-top"><span class="local-category">Hardware</span><span class="local-distance">~12 mi · 15 min</span></div>
+            <h3 class="local-title"><a href="https://www.google.com/maps/search/?api=1&amp;query=Ennis+Main+Street+Hardware%2C+201+SW+Main+St%2C+Ennis%2C+TX+75119&amp;query_place_id=ChIJM_448v_aToYRKUuF5LDEuyo" target="_blank" rel="noopener noreferrer" aria-label="Ennis Main Street Hardware on Google Maps">Ennis Main Street Hardware<span class="local-arrow" aria-hidden="true">↗</span></a></h3>
+            <div class="local-summary"><p>Local hardware</p><a class="local-phone" href="tel:9728752721">972-875-2721</a></div>
+            <div class="local-address">
+              <span class="local-addr-text">201 SW Main St, Ennis, TX 75119</span>
+              <button type="button" class="local-copy" data-copy-address="201 SW Main St, Ennis, TX 75119" aria-label="Copy address for Ennis Main Street Hardware">Copy address</button>
+            </div>
+
+          </div>
+        </article>
+        <article class="local-card" id="ennis-ennis-feed-store" data-cat="farm">
+          <div class="local-info">
+            <div class="local-top"><span class="local-category">Feed, Tack</span><span class="local-distance">~10 mi · 15 min</span></div>
+            <h3 class="local-title"><a href="https://www.google.com/maps/search/?api=1&amp;query=Ennis+Feed+Store%2C+1610+E+Ennis+Ave%2C+Ennis%2C+TX+75119&amp;query_place_id=ChIJox3t6ufaToYRs6yPMWiNjY8" target="_blank" rel="noopener noreferrer" aria-label="Ennis Feed Store on Google Maps">Ennis Feed Store<span class="local-arrow" aria-hidden="true">↗</span></a></h3>
+            <div class="local-summary"><p>Feed &amp; tack</p><a class="local-phone" href="tel:4694560243">469-456-0243</a></div>
+            <div class="local-address">
+              <span class="local-addr-text">1610 E Ennis Ave, Ennis, TX 75119</span>
+              <button type="button" class="local-copy" data-copy-address="1610 E Ennis Ave, Ennis, TX 75119" aria-label="Copy address for Ennis Feed Store">Copy address</button>
+            </div>
+
+          </div>
+        </article>
+        <article class="local-card" id="ennis-fisher-hay-feed" data-cat="farm">
+          <div class="local-info">
+            <div class="local-top"><span class="local-category">Feed, Hay</span><span class="local-distance">~12 mi · 15 min</span></div>
+            <h3 class="local-title"><a href="https://www.google.com/maps/search/?api=1&amp;query=Fisher+Hay+%26+Feed%2C+2211+S+Kaufman+St%2C+Ennis%2C+TX+75119&amp;query_place_id=ChIJl4reqBnbToYRCCwoIrGftM8" target="_blank" rel="noopener noreferrer" aria-label="Fisher Hay &amp; Feed on Google Maps">Fisher Hay &amp; Feed<span class="local-arrow" aria-hidden="true">↗</span></a></h3>
+            <div class="local-summary"><p>Feed &amp; hay</p><a class="local-phone" href="tel:9728256567">972-825-6567</a></div>
+            <div class="local-address">
+              <span class="local-addr-text">2211 S Kaufman St, Ennis, TX 75119</span>
+              <button type="button" class="local-copy" data-copy-address="2211 S Kaufman St, Ennis, TX 75119" aria-label="Copy address for Fisher Hay &amp; Feed">Copy address</button>
+            </div>
+
+          </div>
+        </article>
+        <article class="local-card" id="ennis-tractor-supply" data-cat="farm">
+          <div class="local-info">
+            <div class="local-top"><span class="local-category">Farm Supply</span><span class="local-distance">~11 mi · 15 min</span></div>
+            <h3 class="local-title"><a href="https://www.google.com/maps/search/?api=1&amp;query=Tractor+Supply%2C+300+I-45%2C+Ennis%2C+TX+75119&amp;query_place_id=ChIJt2hH-wLbToYRP4FvDolcC_U" target="_blank" rel="noopener noreferrer" aria-label="Tractor Supply on Google Maps">Tractor Supply<span class="local-arrow" aria-hidden="true">↗</span></a></h3>
+            <div class="local-summary"><p>Ranch &amp; farm supply</p><a class="local-phone" href="tel:9728729154">972-872-9154</a></div>
+            <div class="local-address">
+              <span class="local-addr-text">300 I-45, Ennis, TX 75119</span>
+              <button type="button" class="local-copy" data-copy-address="300 I-45, Ennis, TX 75119" aria-label="Copy address for Tractor Supply">Copy address</button>
+            </div>
+
+          </div>
+        </article>
+        <article class="local-card" id="ennis-atwoods-waxahachie" data-cat="farm">
+          <div class="local-info">
+            <div class="local-top"><span class="local-category">Farm, Ranch</span><span class="local-distance">~22 mi · 30 min</span></div>
+            <h3 class="local-title"><a href="https://www.google.com/maps/search/?api=1&amp;query=Atwoods%2C+Waxahachie%2C+2825+Aspen+Way%2C+Waxahachie%2C+TX+75165&amp;query_place_id=ChIJASvHtwnsToYRM6SziARNCxE" target="_blank" rel="noopener noreferrer" aria-label="Atwoods, Waxahachie on Google Maps">Atwoods, Waxahachie<span class="local-arrow" aria-hidden="true">↗</span></a></h3>
+            <div class="local-summary"><p>Farm &amp; ranch supply</p><a class="local-phone" href="tel:9729237754">972-923-7754</a></div>
+            <div class="local-address">
+              <span class="local-addr-text">2825 Aspen Way, Waxahachie, TX 75165</span>
+              <button type="button" class="local-copy" data-copy-address="2825 Aspen Way, Waxahachie, TX 75165" aria-label="Copy address for Atwoods, Waxahachie">Copy address</button>
+            </div>
+
+          </div>
+        </article>
+</div>
+</div>
+<div class="local-other-wrap">
+<h3 class="local-heading">Medical &amp; Veterinary</h3>
+<div class="local-other">
+        <article class="local-card" id="ennis-ennis-regional-medical-center" data-cat="medical">
+          <div class="local-info">
+            <div class="local-top"><span class="local-category">ER · 24 Hrs</span><span class="local-distance">~14 mi · 20 min</span></div>
+            <h3 class="local-title"><a href="https://www.google.com/maps/search/?api=1&amp;query=Ennis+Regional+Medical+Center%2C+2201+W+Lampasas+St%2C+Ennis%2C+TX+75119&amp;query_place_id=ChIJoyFyt6LbToYRqGC3H4Wceto" target="_blank" rel="noopener noreferrer" aria-label="Ennis Regional Medical Center on Google Maps">Ennis Regional Medical Center<span class="local-arrow" aria-hidden="true">↗</span></a></h3>
+            <div class="local-summary"><p>24-hour emergency room</p><a class="local-phone" href="tel:9728750900">972-875-0900</a></div>
+            <div class="local-address">
+              <span class="local-addr-text">2201 W Lampasas St, Ennis, TX 75119</span>
+              <button type="button" class="local-copy" data-copy-address="2201 W Lampasas St, Ennis, TX 75119" aria-label="Copy address for Ennis Regional Medical Center">Copy address</button>
+            </div>
+
+          </div>
+        </article>
+        <article class="local-card" id="ennis-urgent-care-of-ennis" data-cat="medical">
+          <div class="local-info">
+            <div class="local-top"><span class="local-category">Urgent Care</span><span class="local-distance">~11 mi · 15 min</span></div>
+            <h3 class="local-title"><a href="https://www.google.com/maps/search/?api=1&amp;query=Urgent+Care+of+Ennis%2C+108+Chamber+of+Commerce+Dr%2C+Ennis%2C+TX+75119&amp;query_place_id=ChIJWaD4PsTbToYRk-oaxa1fNMg" target="_blank" rel="noopener noreferrer" aria-label="Urgent Care of Ennis on Google Maps">Urgent Care of Ennis<span class="local-arrow" aria-hidden="true">↗</span></a></h3>
+            <div class="local-summary"><p>Walk-in urgent care</p><a class="local-phone" href="tel:4699403431">469-940-3431</a></div>
+            <div class="local-address">
+              <span class="local-addr-text">108 Chamber of Commerce Dr, Ennis, TX 75119</span>
+              <button type="button" class="local-copy" data-copy-address="108 Chamber of Commerce Dr, Ennis, TX 75119" aria-label="Copy address for Urgent Care of Ennis">Copy address</button>
+            </div>
+
+          </div>
+        </article>
+        <article class="local-card" id="ennis-ennis-veterinary-clinic" data-cat="medical">
+          <div class="local-info">
+            <div class="local-top"><span class="local-category">Vet</span><span class="local-distance">~10 mi · 15 min</span></div>
+            <h3 class="local-title"><a href="https://www.google.com/maps/search/?api=1&amp;query=Ennis+Veterinary+Clinic%2C+3101+N+Kaufman+St%2C+Ennis%2C+TX+75119&amp;query_place_id=ChIJ3xFV9DHbToYRevS6tRRDl2Y" target="_blank" rel="noopener noreferrer" aria-label="Ennis Veterinary Clinic on Google Maps">Ennis Veterinary Clinic<span class="local-arrow" aria-hidden="true">↗</span></a></h3>
+            <div class="local-summary"><p>Veterinary care</p><a class="local-phone" href="tel:9728752647">972-875-2647</a></div>
+            <div class="local-address">
+              <span class="local-addr-text">3101 N Kaufman St, Ennis, TX 75119</span>
+              <button type="button" class="local-copy" data-copy-address="3101 N Kaufman St, Ennis, TX 75119" aria-label="Copy address for Ennis Veterinary Clinic">Copy address</button>
+            </div>
+
+          </div>
+        </article>
+</div>
+</div>
+
+      </div>
       <div class="emergency-bar">
         <div><strong>Emergency (Call 911):</strong> Give them the farm's address: <strong>1240 Union Hill Rd, Ennis, TX 75119</strong></div>
         <span>24-hr ER: Ennis Regional Medical Center (~20 min)</span>
       </div>
 
-      <div class="filter-bar" role="tablist" aria-label="Filter local places">
-        <button class="filter-btn active" data-filter-target="guide-list" data-filter="all">All Places (20)</button>
-        <button class="filter-btn" data-filter-target="guide-list" data-filter="dining">Coffee &amp; Dining (7)</button>
-        <button class="filter-btn" data-filter-target="guide-list" data-filter="basics">Groceries &amp; Gas (5)</button>
-        <button class="filter-btn" data-filter-target="guide-list" data-filter="farm">Farm, Feed &amp; Hardware (5)</button>
-        <button class="filter-btn" data-filter-target="guide-list" data-filter="medical">Medical &amp; Vet (3)</button>
-      </div>
-
-      <div class="guide-list" id="guide-list">
-        
-      <div class="guide-row" data-cat="dining">
-        <div class="guide-need">Closest to Us</div>
-        <div class="guide-main">
-          <a href="https://www.google.com/search?q=Bristol%20General%20Store%205710%20FM%20660%20Ennis%20TX" target="_blank" rel="noopener noreferrer" class="guide-place">Bristol General Store</a>
-          <span class="guide-note">Sushi, burgers, Asian food, and basics</span>
-          <span class="guide-addr">5710 FM 660</span>
-        </div>
-        <div class="guide-meta">
-          <a href="tel:9726662400" class="guide-phone">972-666-2400</a>
-          <span class="guide-dist">~2 mi · 4 min</span>
-        </div>
-      </div>
-
-      <div class="guide-row" data-cat="dining">
-        <div class="guide-need">Coffee</div>
-        <div class="guide-main">
-          <a href="https://www.google.com/search?q=La%2057%20200%20SE%20Main%20St%20Ennis%20TX" target="_blank" rel="noopener noreferrer" class="guide-place">La 57</a>
-          <span class="guide-note">Downtown coffee & pastries</span>
-          <span class="guide-addr">200 SE Main St</span>
-        </div>
-        <div class="guide-meta">
-          <a href="tel:9723510411" class="guide-phone">972-351-0411</a>
-          <span class="guide-dist">~12 mi · 15 min</span>
-        </div>
-      </div>
-
-      <div class="guide-row" data-cat="dining">
-        <div class="guide-need">Brunch</div>
-        <div class="guide-main">
-          <a href="https://www.google.com/search?q=Fern%20in%20the%20Wild%20211%20W%20Knox%20St%20Ennis%20TX" target="_blank" rel="noopener noreferrer" class="guide-place">Fern in the Wild</a>
-          <span class="guide-note">Restaurant, retail & coffee</span>
-          <span class="guide-addr">211 W Knox St</span>
-        </div>
-        <div class="guide-meta">
-          <a href="tel:9728786868" class="guide-phone">972-878-6868</a>
-          <span class="guide-dist">~12 mi · 15 min</span>
-        </div>
-      </div>
-
-      <div class="guide-row" data-cat="dining">
-        <div class="guide-need">Coffee</div>
-        <div class="guide-main">
-          <a href="https://www.google.com/search?q=Feef%20%26%20Bean%20105%20NW%20Main%20St%20Ennis%20TX" target="_blank" rel="noopener noreferrer" class="guide-place">Feef & Bean</a>
-          <span class="guide-note">Downtown coffee</span>
-          <span class="guide-addr">105 NW Main St</span>
-        </div>
-        <div class="guide-meta">
-          
-          <span class="guide-dist">~12 mi · 15 min</span>
-        </div>
-      </div>
-
-      <div class="guide-row" data-cat="dining">
-        <div class="guide-need">Coffee</div>
-        <div class="guide-main">
-          <a href="https://www.google.com/search?q=Sunshine%20Brews%20108%20S%20McKinney%20St%20Ennis%20TX" target="_blank" rel="noopener noreferrer" class="guide-place">Sunshine Brews</a>
-          <span class="guide-note">Local coffee</span>
-          <span class="guide-addr">108 S McKinney St</span>
-        </div>
-        <div class="guide-meta">
-          <a href="tel:9729037887" class="guide-phone">972-903-7887</a>
-          <span class="guide-dist">~12 mi · 15 min</span>
-        </div>
-      </div>
-
-      <div class="guide-row" data-cat="dining">
-        <div class="guide-need">Pizza</div>
-        <div class="guide-main">
-          <a href="https://www.google.com/search?q=Ashleigh's%20Downtown%20Kitchen%20119%20S%20Dallas%20St%20Ennis%20TX" target="_blank" rel="noopener noreferrer" class="guide-place">Ashleigh's Downtown Kitchen</a>
-          <span class="guide-note">Downtown pizza</span>
-          <span class="guide-addr">119 S Dallas St</span>
-        </div>
-        <div class="guide-meta">
-          <a href="tel:4698811040" class="guide-phone">469-881-1040</a>
-          <span class="guide-dist">~12 mi · 15 min</span>
-        </div>
-      </div>
-
-      <div class="guide-row" data-cat="dining">
-        <div class="guide-need">Mexican</div>
-        <div class="guide-main">
-          <a href="https://www.google.com/search?q=Papi's%20Vida%201303%20W%20Ennis%20Ave%20Ennis%20TX" target="_blank" rel="noopener noreferrer" class="guide-place">Papi's Vida</a>
-          <span class="guide-note">Mexican dining</span>
-          <span class="guide-addr">1303 W Ennis Ave</span>
-        </div>
-        <div class="guide-meta">
-          <a href="tel:4694560431" class="guide-phone">469-456-0431</a>
-          <span class="guide-dist">~13 mi · 20 min</span>
-        </div>
-      </div>
-
-      <div class="guide-row" data-cat="basics">
-        <div class="guide-need">Groceries</div>
-        <div class="guide-main">
-          <a href="https://www.google.com/search?q=H-E-B%20101%20S%20Clay%20St%20Ennis%20TX" target="_blank" rel="noopener noreferrer" class="guide-place">H-E-B</a>
-          <span class="guide-note">Full grocery store</span>
-          <span class="guide-addr">101 S Clay St</span>
-        </div>
-        <div class="guide-meta">
-          <a href="tel:9728757720" class="guide-phone">972-875-7720</a>
-          <span class="guide-dist">~13 mi · 20 min</span>
-        </div>
-      </div>
-
-      <div class="guide-row" data-cat="basics">
-        <div class="guide-need">Groceries</div>
-        <div class="guide-main">
-          <a href="https://www.google.com/search?q=Walmart%20Supercenter%20700%20E%20Ennis%20Ave%20Ennis%20TX" target="_blank" rel="noopener noreferrer" class="guide-place">Walmart Supercenter</a>
-          <span class="guide-note">Groceries & supplies</span>
-          <span class="guide-addr">700 E Ennis Ave</span>
-        </div>
-        <div class="guide-meta">
-          <a href="tel:9728759671" class="guide-phone">972-875-9671</a>
-          <span class="guide-dist">~11 mi · 15 min</span>
-        </div>
-      </div>
-
-      <div class="guide-row" data-cat="basics">
-        <div class="guide-need">Pharmacy</div>
-        <div class="guide-main">
-          <a href="https://www.google.com/search?q=Walgreens%20606%20W%20Ennis%20Ave%20Ennis%20TX" target="_blank" rel="noopener noreferrer" class="guide-place">Walgreens</a>
-          <span class="guide-note">Pharmacy & essentials</span>
-          <span class="guide-addr">606 W Ennis Ave</span>
-        </div>
-        <div class="guide-meta">
-          <a href="tel:9728755996" class="guide-phone">972-875-5996</a>
-          <span class="guide-dist">~12 mi · 15 min</span>
-        </div>
-      </div>
-
-      <div class="guide-row" data-cat="basics">
-        <div class="guide-need">Gas, Food</div>
-        <div class="guide-main">
-          <a href="https://www.google.com/search?q=Buc-ee's%201402%20I-45%20Ennis%20TX" target="_blank" rel="noopener noreferrer" class="guide-place">Buc-ee's</a>
-          <span class="guide-note">Open 24 hrs</span>
-          <span class="guide-addr">1402 I-45</span>
-        </div>
-        <div class="guide-meta">
-          <span class="guide-phone">24 hrs</span>
-          <span class="guide-dist">~12 mi · 15 min</span>
-        </div>
-      </div>
-
-      <div class="guide-row" data-cat="basics">
-        <div class="guide-need">Gas</div>
-        <div class="guide-main">
-          <a href="https://www.google.com/search?q=QuikTrip%20(QT)%20100%20I-45%20Ennis%20TX" target="_blank" rel="noopener noreferrer" class="guide-place">QuikTrip (QT)</a>
-          <span class="guide-note">Fuel & snacks</span>
-          <span class="guide-addr">100 I-45</span>
-        </div>
-        <div class="guide-meta">
-          <a href="tel:9728751206" class="guide-phone">972-875-1206</a>
-          <span class="guide-dist">~11 mi · 15 min</span>
-        </div>
-      </div>
-
-      <div class="guide-row" data-cat="farm">
-        <div class="guide-need">Hardware</div>
-        <div class="guide-main">
-          <a href="https://www.google.com/search?q=Ennis%20Main%20Street%20Hardware%20201%20SW%20Main%20St%20Ennis%20TX" target="_blank" rel="noopener noreferrer" class="guide-place">Ennis Main Street Hardware</a>
-          <span class="guide-note">Local hardware</span>
-          <span class="guide-addr">201 SW Main St</span>
-        </div>
-        <div class="guide-meta">
-          <a href="tel:9728752721" class="guide-phone">972-875-2721</a>
-          <span class="guide-dist">~12 mi · 15 min</span>
-        </div>
-      </div>
-
-      <div class="guide-row" data-cat="farm">
-        <div class="guide-need">Feed, Tack</div>
-        <div class="guide-main">
-          <a href="https://www.google.com/search?q=Ennis%20Feed%20Store%201610%20E%20Ennis%20Ave%20Ennis%20TX" target="_blank" rel="noopener noreferrer" class="guide-place">Ennis Feed Store</a>
-          <span class="guide-note">Feed & tack</span>
-          <span class="guide-addr">1610 E Ennis Ave</span>
-        </div>
-        <div class="guide-meta">
-          <a href="tel:4694560243" class="guide-phone">469-456-0243</a>
-          <span class="guide-dist">~10 mi · 15 min</span>
-        </div>
-      </div>
-
-      <div class="guide-row" data-cat="farm">
-        <div class="guide-need">Feed, Hay</div>
-        <div class="guide-main">
-          <a href="https://www.google.com/search?q=Fisher%20Hay%20%26%20Feed%202211%20S%20Kaufman%20St%20Ennis%20TX" target="_blank" rel="noopener noreferrer" class="guide-place">Fisher Hay & Feed</a>
-          <span class="guide-note">Feed & hay</span>
-          <span class="guide-addr">2211 S Kaufman St</span>
-        </div>
-        <div class="guide-meta">
-          <a href="tel:9728256567" class="guide-phone">972-825-6567</a>
-          <span class="guide-dist">~12 mi · 15 min</span>
-        </div>
-      </div>
-
-      <div class="guide-row" data-cat="farm">
-        <div class="guide-need">Farm Supply</div>
-        <div class="guide-main">
-          <a href="https://www.google.com/search?q=Tractor%20Supply%20300%20I-45%20Ennis%20TX" target="_blank" rel="noopener noreferrer" class="guide-place">Tractor Supply</a>
-          <span class="guide-note">Ranch & farm supply</span>
-          <span class="guide-addr">300 I-45</span>
-        </div>
-        <div class="guide-meta">
-          <a href="tel:9728729154" class="guide-phone">972-872-9154</a>
-          <span class="guide-dist">~11 mi · 15 min</span>
-        </div>
-      </div>
-
-      <div class="guide-row" data-cat="farm">
-        <div class="guide-need">Farm, Ranch</div>
-        <div class="guide-main">
-          <a href="https://www.google.com/search?q=Atwoods%2C%20Waxahachie%202825%20Aspen%20Way%2C%20Waxahachie%20Ennis%20TX" target="_blank" rel="noopener noreferrer" class="guide-place">Atwoods, Waxahachie</a>
-          <span class="guide-note">Farm & ranch supply</span>
-          <span class="guide-addr">2825 Aspen Way, Waxahachie</span>
-        </div>
-        <div class="guide-meta">
-          <a href="tel:9729237754" class="guide-phone">972-923-7754</a>
-          <span class="guide-dist">~22 mi · 30 min</span>
-        </div>
-      </div>
-
-      <div class="guide-row" data-cat="medical">
-        <div class="guide-need">ER · 24 Hrs</div>
-        <div class="guide-main">
-          <a href="https://www.google.com/search?q=Ennis%20Regional%20Medical%20Center%202201%20W%20Lampasas%20St%20Ennis%20TX" target="_blank" rel="noopener noreferrer" class="guide-place">Ennis Regional Medical Center</a>
-          <span class="guide-note">24-hour emergency room</span>
-          <span class="guide-addr">2201 W Lampasas St</span>
-        </div>
-        <div class="guide-meta">
-          <a href="tel:9728750900" class="guide-phone">972-875-0900</a>
-          <span class="guide-dist">~14 mi · 20 min</span>
-        </div>
-      </div>
-
-      <div class="guide-row" data-cat="medical">
-        <div class="guide-need">Urgent Care</div>
-        <div class="guide-main">
-          <a href="https://www.google.com/search?q=Urgent%20Care%20of%20Ennis%20108%20Chamber%20of%20Commerce%20Dr%20Ennis%20TX" target="_blank" rel="noopener noreferrer" class="guide-place">Urgent Care of Ennis</a>
-          <span class="guide-note">Walk-in urgent care</span>
-          <span class="guide-addr">108 Chamber of Commerce Dr</span>
-        </div>
-        <div class="guide-meta">
-          <a href="tel:4699403431" class="guide-phone">469-940-3431</a>
-          <span class="guide-dist">~11 mi · 15 min</span>
-        </div>
-      </div>
-
-      <div class="guide-row" data-cat="medical">
-        <div class="guide-need">Vet</div>
-        <div class="guide-main">
-          <a href="https://www.google.com/search?q=Ennis%20Veterinary%20Clinic%203101%20N%20Kaufman%20St%20Ennis%20TX" target="_blank" rel="noopener noreferrer" class="guide-place">Ennis Veterinary Clinic</a>
-          <span class="guide-note">Veterinary care</span>
-          <span class="guide-addr">3101 N Kaufman St</span>
-        </div>
-        <div class="guide-meta">
-          <a href="tel:9728752647" class="guide-phone">972-875-2647</a>
-          <span class="guide-dist">~10 mi · 15 min</span>
-        </div>
-      </div>
-      </div>
+            <div class="local-copy-status" role="status" aria-live="polite"></div>
 
       <div class="history-grid">
         <div class="story-card">
@@ -2288,6 +2130,74 @@
         </div>
       </div>
     </div>
+    <script>
+    (function() {
+      var root = document.getElementById('ennis');
+      var status = root.querySelector('.local-copy-status');
+
+      function fallback(text, button) {
+        var area = document.createElement('textarea');
+        area.value = text;
+        area.setAttribute('readonly', '');
+        area.style.position = 'fixed';
+        area.style.top = '0';
+        area.style.left = '0';
+        area.style.opacity = '0';
+        area.style.fontSize = '16px';
+        document.body.appendChild(area);
+        area.focus();
+        area.select();
+        area.setSelectionRange(0, text.length);
+        var ok = false;
+        try { ok = document.execCommand('copy'); } catch (err) {}
+        document.body.removeChild(area);
+        button.focus({preventScroll: true});
+        return ok;
+      }
+
+      root.querySelectorAll('.local-copy').forEach(function(button) {
+        var timer;
+        button.addEventListener('click', async function() {
+          var addr = button.getAttribute('data-copy-address');
+          var ok = false;
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(addr);
+              ok = true;
+            }
+          } catch (err) {}
+          if (!ok) ok = fallback(addr, button);
+          clearTimeout(timer);
+          button.textContent = ok ? 'Copied!' : 'Copy address';
+          status.textContent = ok ? 'Address copied: ' + addr : 'Select the address to copy it.';
+          if (!ok) {
+            var range = document.createRange();
+            range.selectNodeContents(button.parentElement.querySelector('.local-addr-text'));
+            var selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+          }
+          timer = setTimeout(function() {
+            button.textContent = 'Copy address';
+          }, 2000);
+        });
+      });
+
+      root.querySelectorAll('.filter-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var val = btn.getAttribute('data-filter');
+          root.querySelectorAll('.local-card').forEach(function(card) {
+            var hidden = val !== 'all' && card.getAttribute('data-cat') !== val;
+            card.classList.toggle('is-hidden', hidden);
+            card.querySelectorAll('.photo-card').forEach(function(p) { p.classList.toggle('is-hidden', hidden); });
+          });
+          root.querySelectorAll('.local-coffee-wrap, .local-featured, .local-other-wrap').forEach(function(group) {
+            group.classList.toggle('is-hidden', !group.querySelector('.local-card:not(.is-hidden)'));
+          });
+        });
+      });
+    })();
+  </script>
   </section>
 
   <!-- CHECKOUT -->
