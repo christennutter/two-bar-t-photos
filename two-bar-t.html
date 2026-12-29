@@ -324,48 +324,37 @@
   .story-card p:last-child { margin-bottom: 0; }
 
   .myq-prep {
-    margin-top: 18px;
-    padding-top: 16px;
-    border-top: 1px solid var(--border);
+    margin-top: 16px;
     display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 14px;
-    align-items: center;
+    grid-template-columns: repeat(2, minmax(0, 132px));
+    gap: 12px;
+    align-items: stretch;
   }
-  .myq-app-link {
-    display: inline-flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-    text-decoration: none;
-    color: var(--sage);
-    font-size: 12px;
-    font-weight: 700;
-  }
-  .myq-app-link img {
-    width: 64px;
-    height: 64px;
-    border-radius: 14px;
-    box-shadow: 0 4px 12px rgba(28, 27, 25, 0.14);
-    transition: transform 0.15s ease;
-  }
-  .myq-app-link:hover img { transform: translateY(-2px); }
+  .myq-app-link,
   .myq-preview {
+    display: block;
     margin: 0;
-    border-radius: var(--radius-sm);
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 14px;
     overflow: hidden;
     border: 1px solid var(--border);
+    box-shadow: 0 4px 12px rgba(28, 27, 25, 0.10);
     cursor: pointer;
+    transition: transform 0.15s ease;
     background: #F4F7FC;
   }
+  .myq-app-link:hover,
+  .myq-preview:hover { transform: translateY(-2px); }
+  .myq-app-link img,
   .myq-preview img {
     display: block;
     width: 100%;
-    height: auto;
+    height: 100%;
+    object-fit: cover;
   }
-  @media (max-width: 460px) {
-    .myq-prep { grid-template-columns: 1fr; justify-items: start; }
-    .myq-app-link { flex-direction: row; gap: 12px; font-size: 13.5px; }
+  .myq-preview img {
+    object-position: center top;
   }
   .quick-facts {
     background: var(--sand);
@@ -670,6 +659,11 @@
   .machine-card .card-inline-photo {
     margin: 0 0 16px;
   }
+  .machine-card .card-inline-photo img {
+    aspect-ratio: auto;
+    height: auto;
+    object-fit: contain;
+  }
   .machine-card {
     background: var(--card);
     border: 1px solid var(--rule);
@@ -901,6 +895,37 @@
   }
 
   /* CHECKOUT */
+    .guest-note-box {
+    margin-top: 28px;
+  }
+  .guest-note-box h3 {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: clamp(20px, 2.6vw, 24px);
+    font-weight: 600;
+    color: var(--ink);
+    margin: 0 0 8px;
+  }
+  .guest-note-box p {
+    margin: 0 0 18px;
+    color: var(--ink-soft);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+  .btn-outline-dark {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--rule);
+  }
+  .btn-outline-dark:hover {
+    background: rgba(40, 58, 45, 0.06);
+    color: var(--ink);
+  }
+  .guest-note-status {
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--sage);
+    min-height: 18px;
+  }
   .checkout-box {
     background: var(--card);
     border: 1px solid var(--rule);
@@ -1373,18 +1398,18 @@
             <li><strong>What we have:</strong> Sheets, towels, toilet paper, and kitchen basics are already here.</li>
             <li><strong>What to bring:</strong> Your food, toiletries, and anything for the kids.</li>
             <li><strong>Who can come:</strong> Only the people we talked about stay here. If you'd like to bring anyone else, just ask first.</li>
-            <li><strong>Door &amp; gate access:</strong> Download the <a href="https://www.myq.com/app" target="_blank" rel="noopener noreferrer">MyQ app</a> before you leave town. We send your MyQ gate access and back door combination directly before your trip. The Wi-Fi password is in <a href="#wifi">House Essentials &amp; Coffee Bar</a>.</li>
+            <li><strong>Door &amp; gate access:</strong> We send your MyQ gate access and back door combination directly before your trip. The Wi-Fi password is in <a href="#wifi">House Essentials &amp; Coffee Bar</a>.</li>
+            <li><strong>Download MyQ:</strong> Download the <a href="https://www.myq.com/app" target="_blank" rel="noopener noreferrer">MyQ app</a> before you leave town. This is how you'll open the gate and garage (if needed) of the property.</li>
           </ul>
           <div class="myq-prep">
             <a class="myq-app-link" href="https://www.myq.com/app" target="_blank" rel="noopener noreferrer" aria-label="Download the MyQ app">
-              <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/68ff6c4aa689d70fc0158c78a8fbf45ec18df2a5/myq-icon.png" alt="MyQ app icon">
-              <span>Download MyQ</span>
+              <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/68ff6c4aa689d70fc0158c78a8fbf45ec18df2a5/myq-icon.png" alt="Download the MyQ app">
             </a>
             <figure class="myq-preview" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/68ff6c4aa689d70fc0158c78a8fbf45ec18df2a5/arrival-myq-app.jpg" data-lightbox-title="MyQ Gate &amp; Garage App" data-lightbox-caption="Download the MyQ app ahead of time so 1240 Union Hill Gate &amp; Garage are ready before cell signal dips." data-lightbox-group="story" data-lightbox-idx="0" tabindex="0" role="button" aria-label="Open photo: MyQ Gate &amp; Garage App">
               <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/68ff6c4aa689d70fc0158c78a8fbf45ec18df2a5/arrival-myq-app.jpg" alt="MyQ app showing 1240 Union Hill Garage and Gate" loading="lazy" decoding="async">
             </figure>
           </div>
-        </div>
+</div>
       </div>
     </div>
   </section>
@@ -1409,7 +1434,6 @@
     <div class="wrap">
       <div class="section-head">
         <h2>Arrival &amp; Getting In</h2>
-        <p>You made it. Here is how to find the turnoff, open the gate, and get settled without hunting for a signal.</p>
       </div>
 
       <div class="nav-banner">
@@ -3008,7 +3032,7 @@
             <li>
               <label class="check-item" data-check-idx="5">
                 <input type="checkbox" data-check-input="5">
-                <span>Haul your trash to the trash box out at the road.</span>
+                <span>Haul your trash to the trash box out at the road (photo below).</span>
               </label>
             </li>
             <li>
@@ -3044,6 +3068,16 @@
             <strong>Roadside Trash Box</strong>
           </figcaption>
         </figure>
+      </div>
+
+      <div class="checkout-box guest-note-box" id="guest-note">
+        <h3>Send a Note or Photo</h3>
+        <p>Notice something broken, supplies running low, or want to share feedback from your stay? Tap below to open an email to Matt and Chelsea and attach any photos right from your phone.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="mailto:templetonkw@gmail.com?cc=catempleton@kw.com&amp;subject=Two%20Bar%20T%20Guest%20Note">Email Matt &amp; Chelsea</a>
+          <button type="button" class="btn btn-outline-dark" id="copy-host-emails">Copy email addresses</button>
+        </div>
+        <div class="guest-note-status" id="copy-host-emails-status" aria-live="polite"></div>
       </div>
     </div>
   </section>
@@ -3261,6 +3295,49 @@
     }
     timer = setTimeout(function() {
       button.textContent = 'Copy password';
+      status.textContent = '';
+    }, 3000);
+  });
+})();
+</script>
+<script>
+(function() {
+  var btn = document.getElementById('copy-host-emails');
+  var status = document.getElementById('copy-host-emails-status');
+  var timer;
+  if (!btn || !status) return;
+  var emails = 'templetonkw@gmail.com, catempleton@kw.com';
+
+  function fallbackCopy(text) {
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    area.style.fontSize = '16px';
+    document.body.appendChild(area);
+    area.select();
+    area.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(area);
+    return ok;
+  }
+
+  btn.addEventListener('click', async function() {
+    var ok = false;
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(emails);
+        ok = true;
+      }
+    } catch (e) {}
+    if (!ok) ok = fallbackCopy(emails);
+    clearTimeout(timer);
+    btn.textContent = ok ? 'Copied!' : 'Copy email addresses';
+    status.textContent = ok ? 'Copied templetonkw@gmail.com and catempleton@kw.com.' : 'Emails: ' + emails;
+    timer = setTimeout(function() {
+      btn.textContent = 'Copy email addresses';
       status.textContent = '';
     }, 3000);
   });
