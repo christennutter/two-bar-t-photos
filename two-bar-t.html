@@ -263,9 +263,13 @@
     margin: 0 auto;
     padding: 0 clamp(16px, 4vw, 32px);
   }
+  html {
+    scroll-padding-top: 76px;
+  }
   section {
     padding: clamp(40px, 5.5vw, 68px) 0;
     border-bottom: none;
+    scroll-margin-top: 76px;
   }
   section.band-sand { background: var(--sand); }
   section.band-dark {
@@ -3302,6 +3306,19 @@
       button.textContent = 'Copy password';
       status.textContent = '';
     }, 3000);
+  });
+})();
+</script>
+<script>
+(function() {
+  var brand = document.querySelector('.sticky-brand');
+  if (!brand) return;
+  brand.addEventListener('click', function(e) {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (history.replaceState) {
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
   });
 })();
 </script>
