@@ -33,7 +33,7 @@
   }
 
   *, *::before, *::after { box-sizing: border-box; }
-  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: hidden; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: clip; }
   body {
     margin: 0;
     background: var(--cream);
@@ -202,9 +202,10 @@
 
   /* STICKY SUBNAV */
   .sticky-nav {
+    position: -webkit-sticky;
     position: sticky;
     top: 0;
-    z-index: 40;
+    z-index: 1100;
     background: rgba(247, 243, 236, 0.94);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
