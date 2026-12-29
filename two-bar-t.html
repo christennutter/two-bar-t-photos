@@ -217,7 +217,7 @@
     padding: 10px 16px;
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 24px;
     overflow-x: auto;
     scrollbar-width: none;
   }
@@ -327,6 +327,7 @@
     margin-top: 16px;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 132px));
+    justify-content: center;
     gap: 12px;
     align-items: stretch;
   }
@@ -1331,9 +1332,8 @@
 
 <nav class="sticky-nav" aria-label="Primary navigation">
   <div class="sticky-nav-inner">
-    <a href="#top" class="sticky-brand">
-      <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/68ff6c4aa689d70fc0158c78a8fbf45ec18df2a5/logo-dark.png" alt="">
-      <span>Two Bar T</span>
+    <a href="#top" class="sticky-brand" aria-label="Two Bar T home">
+      <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/68ff6c4aa689d70fc0158c78a8fbf45ec18df2a5/logo-dark.png" alt="Two Bar T">
     </a>
     <div class="sticky-links">
       <a href="#story">Story</a>
@@ -1439,13 +1439,16 @@
       <div class="nav-banner">
         <div>
           <div class="nav-banner-addr">1240 Union Hill Rd, Ennis, TX 75119</div>
-          <div class="nav-banner-note">Off FM 660 in Bristol, about 4 minutes from Bristol General Store.</div>
         </div>
         <div class="btn-row">
           <a class="btn btn-primary" href="https://waze.com/ul?q=1240%20Union%20Hill%20Rd%2C%20Ennis%2C%20TX%2075119&amp;navigate=yes" target="_blank" rel="noopener noreferrer">Waze</a>
           <a class="btn btn-primary" href="https://maps.apple.com/?daddr=1240+Union+Hill+Rd,+Ennis,+TX+75119" target="_blank" rel="noopener noreferrer">Apple Maps</a>
           <a class="btn btn-primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=1240+Union+Hill+Rd,+Ennis,+TX+75119" target="_blank" rel="noopener noreferrer">Google Maps</a>
         </div>
+      </div>
+
+      <div class="alert-box" style="margin-bottom: 14px;">
+        <strong>Location:</strong> Off FM 660 in Bristol, about 4 minutes from Bristol General Store.
       </div>
 
       <div class="alert-box">
@@ -1720,7 +1723,7 @@
           <h3>Thermostats</h3>
           <p>There are two thermostats, one upstairs and one downstairs. Both are kept at economy temperatures while the family is away, so set them to whatever feels comfortable.</p>
           <figure class="card-inline-photo" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/68ff6c4aa689d70fc0158c78a8fbf45ec18df2a5/essentials-thermostat.jpg" data-lightbox-title="Thermostats" data-lightbox-caption="Two Daikin thermostats (upstairs and downstairs). Set them to whatever feels comfortable during your stay." data-lightbox-group="essentials" data-lightbox-idx="0" tabindex="0" role="button" aria-label="Open photo: Thermostats">
-            <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/68ff6c4aa689d70fc0158c78a8fbf45ec18df2a5/essentials-thermostat.jpg" alt="Daikin downstairs thermostat" loading="lazy" decoding="async" style="object-position: center 45%;">
+            <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/68ff6c4aa689d70fc0158c78a8fbf45ec18df2a5/essentials-thermostat.jpg" alt="Daikin downstairs thermostat" loading="lazy" decoding="async" style="aspect-ratio: 1 / 1; object-position: center 60%;">
           </figure>
         </div>
 
@@ -1774,7 +1777,7 @@
           <h3>Nespresso CitiZ &amp; Aeroccino 3</h3>
           <p class="machine-intro">Left side of the coffee bar. Uses OriginalLine pods from the glass jar.</p>
           <figure class="card-inline-photo" data-lightbox-src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/68ff6c4aa689d70fc0158c78a8fbf45ec18df2a5/coffee-nespresso-citiz.jpg" data-lightbox-title="Nespresso CitiZ" data-lightbox-caption="Quick single-serve OriginalLine espresso and lungo pods in the glass jar." data-lightbox-group="coffee" data-lightbox-idx="1" tabindex="0" role="button" aria-label="Open photo: Nespresso CitiZ">
-            <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/68ff6c4aa689d70fc0158c78a8fbf45ec18df2a5/coffee-nespresso-citiz.jpg" alt="Nespresso CitiZ pod coffee machine" loading="lazy" decoding="async">
+            <img src="https://raw.githubusercontent.com/christennutter/two-bar-t-photos/68ff6c4aa689d70fc0158c78a8fbf45ec18df2a5/coffee-nespresso-citiz.jpg" alt="Nespresso CitiZ pod coffee machine" loading="lazy" decoding="async" style="aspect-ratio: 9 / 10; object-fit: cover; object-position: center 62%;">
           </figure>
           <ol class="machine-steps">
             <li><strong>Power on:</strong> Press either top button (<strong>Espresso</strong> or <strong>Lungo</strong>). The buttons blink while heating (about 25 seconds) and stay solid when ready. Check the clear water tank in back.</li>
